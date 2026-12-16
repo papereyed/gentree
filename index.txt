@@ -3274,7 +3274,7 @@ display: block; margin: 10px auto;
                                     <div class="card" id="person-431">
                                         <div class="card-number">431</div>
                                         <div class="photo-frame">
-                                            <img src="https://i.imgur.com/n857al7.png" alt="Фото">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/GenSvAn.png" alt="Фото">
                                         </div>
                                         <div class="info">
                                             <div class="surname">Генсиоровская</div>
@@ -4535,8 +4535,8 @@ window.addEventListener('resize', applyModalZoom);
 '322': ' \n',
 '323': ' \n',
 '324': ' \n',
-'401': 'Изосимов Леонид Васильевич (7 июня 1921 - 14 мая 1963) \n',
-'411': 'Владимирова Софья Владимировна (20 февраля 1923 - 6 мая 1973) \n',
+'401': 'Изосимов Леонид Васильевич (7 июня 1921 - 14 мая 1963)\nКарточка на сайте "Память народа" <a href=" https://pamyat-naroda.ru/heroes/person-hero93984631/ "target="_blank" rel="noopener noreferrer">ссылка</a> \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/01.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title="Изосимов Владимир Васильевич, Изосимов Леонид Васильевич и Изосимов Александр Васильевич "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/04.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title=" Изосимов Леонид Васильевич и Владимирова Софья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/02.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title=" Изосимов Леонид Васильевич"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/03.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title="Изосимов Леонид Васильевич ">',
+'411': 'Владимирова Софья Владимировна (20 февраля 1923 - 6 мая 1973) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/04.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ALg0rrjgj0-VP0aBEAOgegQhGyD2_-aN " title=" Изосимов Леонид Васильевич и Владимирова Софья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/411.VladSofVl/01.VladSofVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ALg0rrjgj0-VP0aBEAOgegQhGyD2_-aN " title=" Владимирова Софья Владимировна">',
 '421': ' \n15 марта 1962',
 '423': 'Изосимов Виталий Владимирович (7 августа 1961) \n',
 '431': ' \n',
