@@ -954,13 +954,37 @@ display: block; margin: 10px auto;
     background: #e0e4e9;
 }
 
-#zoom-label {
-    min-width: 64px;
-    text-align: center;
-    font-size: 20px;
-    color: #555;
-    line-height: 50px;
+/* Ползунок масштаба: линия с круглым бегунком */
+#zoom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 160px;
+    height: 6px;
+    background: #d5dae0;
+    border-radius: 3px;
+    outline: none;
     cursor: pointer;
+    align-self: center;
+}
+#zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2e7d32;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+#zoom-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2e7d32;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 
@@ -1063,43 +1087,6 @@ display: block; margin: 10px auto;
 }
 
 
-
-/* ===== Кнопки навигации ===== */
-#nav-controls {
-    position: fixed;
-    left: 25px;
-    top: 96px; /* под панелью зума: 20 + высота панели зума 66 + зазор 10 */
-    z-index: 9998;
-    display: grid;
-    grid-template-areas:
-        ". up ."
-        "left down right";
-    gap: 6px;
-    background: #ffffff;
-    border-radius: 13px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    padding: 8px;
-}
-
-#nav-controls button {
-    border: none;
-    background: #f0f2f5;
-    border-radius: 8px;
-    width: 50px;
-    height: 50px;
-    font-size: 23px;
-    cursor: pointer;
-    color: #333;
-}
-
-#nav-controls button:hover {
-    background: #e0e4e9;
-}
-
-#nav-up    { grid-area: up; }
-#nav-left  { grid-area: left; }
-#nav-down  { grid-area: down; }
-#nav-right { grid-area: right; }
 
 /* ===== Ветки 2010/2012/2013/2015 ===== */
 
@@ -4688,22 +4675,16 @@ window.addEventListener('resize', applyModalZoom);
 
 <div id="zoom-controls">
     <button id="zoom-out" title="Уменьшить">−</button>
-    <div id="zoom-label" title="Сбросить к 100%">100%</div>
+    <input type="range" id="zoom-slider" min="0" max="1000" step="1" value="0">
     <button id="zoom-in" title="Увеличить">+</button>
 </div>
 
-<div id="nav-controls">
-    <button id="nav-up" title="Прокрутка вверх">↑</button>
-    <button id="nav-left" title="Прокрутка влево">←</button>
-    <button id="nav-down" title="Прокрутка вниз">↓</button>
-    <button id="nav-right" title="Прокрутка вправо">→</button>
-</div>
 
 <script>
 (function () {
     var tree = document.querySelector('.tree');
-    var label = document.getElementById('zoom-label');
-    if (!tree || !label) return;
+    var slider = document.getElementById('zoom-slider');
+    if (!tree) return;
 
     /* Обёртка-держатель: задаёт область прокрутки под масштабированное дерево */
     var wrap = document.createElement('div');
@@ -4711,17 +4692,35 @@ window.addEventListener('resize', applyModalZoom);
     tree.parentNode.insertBefore(wrap, tree);
     wrap.appendChild(tree);
 
-    var MIN = 0.2, MAX = 3, STEP = 1.05;
+    var MIN = 0.1, MAX = 1.25, STEP = 1.05;
 
       /* файл всегда открывается на 33%: сохранённый масштаб не учитывается */
     var zoom = 0.33;
 
+    /* Ползунок логарифмический: ход по шкале равномерный на любом масштабе */
+    var SLIDER_MAX = 1000;
+    function zoomToSlider(z) {
+        var t = Math.log(z / MIN) / Math.log(MAX / MIN);
+        return Math.round(Math.max(0, Math.min(1, t)) * SLIDER_MAX);
+    }
+    function sliderToZoom(t) {
+        return MIN * Math.pow(MAX / MIN, t / SLIDER_MAX);
+    }
+    function syncSlider() {
+        if (slider) slider.value = zoomToSlider(zoom);
+    }
+
     function applyZoom(keepCenter) {
-        var px = null, py = null;
+        /* Точка дерева, бывшая в центре экрана: локальные координаты.
+           Считаем относительно СТАРОГО масштаба (window.treeZoom) -
+           getBoundingClientRect() даёт координаты относительно окна,
+           поэтому прокрутка в формулу не входит вовсе */
+        var oldZ = window.treeZoom || zoom;
+        var lx = null, ly = null;
         if (keepCenter) {
             var rA = tree.getBoundingClientRect();
-            px = (window.scrollX + window.innerWidth / 2 - rA.left) / zoom;
-            py = (window.scrollY + window.innerHeight / 2 - rA.top) / zoom;
+            lx = (window.innerWidth / 2 - rA.left) / oldZ;
+            ly = (window.innerHeight / 2 - rA.top) / oldZ;
         }
         tree.style.transformOrigin = '0 0';
         if (zoom === 1) {
@@ -4734,16 +4733,18 @@ window.addEventListener('resize', applyModalZoom);
             wrap.style.height = (tree.offsetHeight * zoom) + 'px';
         }
         window.treeZoom = zoom; /* коннекторы читают это значение */
-        label.textContent = Math.round(zoom * 100) + '%';
+        syncSlider();
         localStorage.setItem('treeZoom', zoom);
         window.dispatchEvent(new Event('resize'));
         /* Привязка зума к экрану: точка дерева, бывшая в центре окна,
            возвращается в центр после смены масштаба */
-        if (keepCenter && px !== null) {
+        if (keepCenter && lx !== null) {
             requestAnimationFrame(function () {
                 var rB = tree.getBoundingClientRect();
-                window.scrollTo(rB.left + px * zoom - window.innerWidth / 2,
-                                rB.top + py * zoom - window.innerHeight / 2);
+                /* rB - координаты относительно окна: переводим в координаты
+                   документа, добавляя текущую прокрутку страницы */
+                window.scrollTo(window.scrollX + rB.left + lx * zoom - window.innerWidth / 2,
+                                window.scrollY + rB.top + ly * zoom - window.innerHeight / 2);
             });
         }
     }
@@ -4756,10 +4757,14 @@ window.addEventListener('resize', applyModalZoom);
         zoom = Math.max(MIN, zoom / STEP);
         applyZoom(true);
     });
-    label.addEventListener('click', function () {
-        zoom = 0.33;
-        applyZoom(true);
-    });
+    if (slider) {
+        slider.addEventListener('input', function () {
+            var z = sliderToZoom(Number(slider.value));
+            if (Math.abs(z - zoom) < 0.001) return;
+            zoom = z;
+            applyZoom(true);
+        });
+    }
 
      applyZoom();
 
@@ -4802,7 +4807,6 @@ window.addEventListener('resize', applyModalZoom);
         wrap.style.width = (tree.offsetWidth * zoom) + 'px';
         wrap.style.height = (tree.offsetHeight * zoom) + 'px';
         window.treeZoom = zoom;
-        label.textContent = Math.round(zoom * 100) + '%';
     });
 
     /* Программная установка масштаба (используется восстановлением после F5) */
@@ -4813,44 +4817,6 @@ window.addEventListener('resize', applyModalZoom);
 })();
 </script>
 
-<script>
-(function () {
-    var STEP = 80; /* базовый шаг прокрутки в пикселях при 100% */
-
-    function step() {
-        var z = window.treeZoom || 1;
-        return Math.max(80, Math.round(STEP * z));
-    }
-
-    function bind(id, dx, dy) {
-        var b = document.getElementById(id);
-        if (!b) return;
-        var timer = null;
-
-        function once() {
-            window.scrollBy(dx * step(), dy * step());
-        }
-
-        b.addEventListener('click', function () {
-            if (!timer) once();
-        });
-        b.addEventListener('pointerdown', function () {
-            timer = setInterval(once, 60);
-        });
-        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
-            b.addEventListener(ev, function () {
-                clearInterval(timer);
-                timer = null;
-            });
-        });
-    }
-
-    bind('nav-up',    0, -1);
-    bind('nav-down',  0,  1);
-    bind('nav-left', -1,  0);
-    bind('nav-right', 1,  0);
-})();
-</script>
 
 <script>
 (function () {
@@ -5122,7 +5088,7 @@ window.addEventListener('resize', applyModalZoom);
     document.addEventListener('mousedown', function (e) {
         if (e.button !== 0) return;
         /* не начинаем перетаскивание на панелях и в окне карточки */
-        if (e.target.closest('#zoom-controls, #nav-controls, #collapse-3000, #person-modal-overlay')) return;
+        if (e.target.closest('#zoom-controls, #collapse-3000, #person-modal-overlay')) return;
         dragging = true; moved = false;
         sx = e.clientX; sy = e.clientY;
         ox = window.scrollX; oy = window.scrollY;
