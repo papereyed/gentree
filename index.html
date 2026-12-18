@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <title>Генеалогическое древо</title>
     <style>
 
@@ -1279,38 +1279,100 @@ display: block; margin: 10px auto;
         body.tree-grabbing { cursor: grabbing; }
         body.tree-grabbing * { cursor: grabbing !important; }
 
+        /* Подпись под фото: только на смартфонах, на компьютере — наведение курсора */
+        .pm-caption {
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 8px;
+        }
+
+        /* ===== Увеличение карточки щипком: содержимое целиком, как статичная страница ===== */
+        #pm-zoom-wrap {
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+        /* Пока открыта карточка, страницу пальцами не зумим:
+           жест обрабатывает сама карточка */
+        #person-modal-overlay {
+            touch-action: pan-y;
+        }
+        #person-modal-overlay.zoomed,
+        #person-modal-overlay.zoomed #person-modal {
+            touch-action: none;
+        }
+
         /* ===== Смартфоны: карточка биографии как страница ===== */
         @media (pointer: coarse) {
             #person-modal {
                 width: 100%;
-                max-width: none;
-                height: 100vh;
-                height: 100dvh;
+                max-width: 100%;
+                height: 100%;
+                box-sizing: border-box;
                 max-height: none;
                 margin: 0;
                 border-radius: 0;
                 box-shadow: none;
-                padding: 54px 16px 24px;
+                padding: 12px 16px 24px;
                 overflow-y: auto;
-                overflow-x: auto;
+                overflow-x: hidden;
                 -webkit-overflow-scrolling: touch;
                 overscroll-behavior: contain;
             }
+            #person-modal-overlay.open {
+                display: block;
+                overflow: hidden;
+            }
+            /* Крестик прилипает к верху окна при прокрутке и остаётся
+               в видимой области даже на приближённой пальцами странице */
             #person-modal-close {
-                position: fixed;
-                top: 10px;
-                right: 12px;
-                z-index: 10;
+                position: sticky;
+                top: 6px;
+                display: block;
+                margin: 0 0 4px auto;
                 width: 46px;
                 height: 46px;
-                font-size: 30px;
+                font-size: 26px;
                 color: #333;
                 background: rgba(255, 255, 255, 0.92);
                 border-radius: 50%;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+                z-index: 10;
             }
-            /* Стрелки слайд-шоу крупнее - удобнее попадать пальцем */
-            .pm-arrow { width: 44px; height: 44px; }
+            /* Текст читабельнее на узком экране */
+            #pm-number { font-size: 16px; }
+            #pm-name { font-size: 26px; }
+            #pm-dates { font-size: 17px; }
+            #pm-bio { font-size: 18px; }
+            /* Фото вписываются в ширину экрана: ничего не вылезает вбок */
+            .pm-slideshow {
+                max-width: none;
+                box-sizing: border-box;
+                padding: 0 56px;
+            }
+            .pm-slideshow .pm-frame img,
+            #pm-bio img {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+            }
+            /* Стрелки по бокам фото, вплотную к границам страницы
+               (слайд-шоу теперь во всю ширину окна, фото — в центре) */
+            .pm-arrow {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+            .pm-prev { left: 0; }
+            .pm-next { right: 0; }
+            /* Подсказка к фото — подписью под снимком */
+            .pm-caption { display: block; }
+            /* При увеличении прокруткой управляет сам щипок:
+               нативная прокрутка окна на это время выключена */
+            #person-modal-overlay.zoomed #person-modal {
+                overflow: hidden;
+            }
         }
 
     </style>
@@ -1731,7 +1793,7 @@ display: block; margin: 10px auto;
                                         <div class="card" id="person-3146">
                                             <div class="card-number">3146</div>
                                             <div class="photo-frame">
-                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                 <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/SolNin.png" alt="Фото">
                                             </div>
                                             <div class="info">
                                                 <div class="surname">Солосина</div>
@@ -3570,8 +3632,8 @@ display: block; margin: 10px auto;
                                             <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
                                         </div>
                                         <div class="info">
-                                            <div class="surname">—</div>
-                                            <div class="name">—</div>
+                                            <div class="surname">Уракова(?)</div>
+                                            <div class="name">Ольга</div>
                                             <div class="patronymic">-</div>
                                             <div class="dates">—</div>
                                         </div>
@@ -4503,10 +4565,12 @@ display: block; margin: 10px auto;
 <div id="person-modal-overlay">
     <div id="person-modal">
         <button id="person-modal-close" title="Закрыть">&times;</button>
+        <div id="pm-zoom-wrap">
         <div id="pm-number"></div>
         <h2 id="pm-name"></h2>
         <div id="pm-dates"></div>
         <p id="pm-bio"></p>
+        </div>
     </div>
 </div>
 
@@ -4522,21 +4586,22 @@ display: block; margin: 10px auto;
     if (!overlay || !closeBtn) return;
 var modalBox = document.getElementById('person-modal');
 
-/* Окно всегда открывается в масштабе 100%,
-   независимо от зума страницы */
-function applyModalZoom() {
-    var scale = window.outerWidth / window.innerWidth;
-    if (!scale || !isFinite(scale)) return;
-    scale = Math.round(scale * 100) / 100;
-    /* компенсируем только заметный зум: от 80% до 300% */
-       if (Math.abs(scale - 1) > 0.02 && scale > 0.1 && scale < 3) {
-        modalBox.style.zoom = (1 / scale).toFixed(3);
-    } else {
-        modalBox.style.zoom = '';
-    }
+/* Окно всегда ровно во всю видимую часть экрана,
+   даже если страницу предварительно приблизили пальцами:
+   оверлей подгоняется под видимую область (visualViewport) */
+function fitOverlayToScreen() {
+    var vv = window.visualViewport;
+    if (!vv) return;
+    overlay.style.width = vv.width + 'px';
+    overlay.style.height = vv.height + 'px';
+    overlay.style.left = vv.offsetLeft + 'px';
+    overlay.style.top = vv.offsetTop + 'px';
 }
-applyModalZoom();
-window.addEventListener('resize', applyModalZoom);
+fitOverlayToScreen();
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitOverlayToScreen);
+    window.visualViewport.addEventListener('scroll', fitOverlayToScreen);
+}
 
            /* ===== Подробная информация по номерам карточек ===== */
     var bioDict = {
@@ -4681,10 +4746,13 @@ window.addEventListener('resize', applyModalZoom);
             next.innerHTML = '&#10095;';
             var counter = document.createElement('div');
             counter.className = 'pm-counter';
+            var cap = document.createElement('div');
+            cap.className = 'pm-caption';
             box.appendChild(prev);
             box.appendChild(next);
             box.appendChild(counter);
             box.appendChild(frame);
+            box.appendChild(cap);
             var cur = 0;
             function showSlide(n) {
                 cur = (n + frame.children.length) % frame.children.length;
@@ -4692,6 +4760,7 @@ window.addEventListener('resize', applyModalZoom);
                     frame.children[j].className = (j === cur) ? 'active' : '';
                 }
                 counter.textContent = (cur + 1) + ' / ' + frame.children.length;
+                cap.textContent = frame.children[cur].getAttribute('title') || '';
                 var many = frame.children.length > 1;
                 prev.style.display = many ? 'block' : 'none';
                 next.style.display = many ? 'block' : 'none';
@@ -4732,6 +4801,214 @@ window.addEventListener('resize', applyModalZoom);
     /* Бонус: закрытие клавишей Esc */
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeModal();
+    });
+})();
+</script>
+
+
+<script>
+(function () {
+    var overlay = document.getElementById('person-modal-overlay');
+    var modal = document.getElementById('person-modal');
+    var wrap = document.getElementById('pm-zoom-wrap');
+    if (!overlay || !modal || !wrap) return;
+
+    /* Щипок масштабирует карточку целиком (текст, фото, стрелки, счётчик):
+       это визуальное увеличение, переверстки нет.
+       Диапазон 100%-400%, двойной тап — до 250%. */
+    var MIN_S = 1, MAX_S = 4, TAP_S = 2.5;
+    var scale = 1, tx = 0, ty = 0;
+    var mode = 0;                 /* 0 - жеста нет, 1 - щипок, 2 - перетаскивание */
+    var startDist = 1, startScale = 1, anchor = null;
+    var lastX = 0, lastY = 0, startX = 0, startY = 0, moved = false;
+    var lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+    var suppressUntil = 0;
+
+    function isInteractive(el) {
+        return !!(el && el.closest && el.closest('#person-modal-close, .pm-arrow, a, button, input'));
+    }
+
+    function apply() {
+        wrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+        if (scale > 1) overlay.classList.add('zoomed');
+        else overlay.classList.remove('zoomed');
+    }
+
+    /* Края увеличенной карточки всегда прижаты к краям экрана: пустот нет */
+    function clampTx(v, s) {
+        var min = modal.clientWidth - wrap.offsetLeft - wrap.offsetWidth * s;
+        var max = -wrap.offsetLeft;
+        if (min > max) return (min + max) / 2;
+        return Math.min(max, Math.max(min, v));
+    }
+    function clampTy(v, s) {
+        var S = modal.scrollTop;
+        var min = S + modal.clientHeight - wrap.offsetTop - wrap.offsetHeight * s;
+        var max = S - wrap.offsetTop;
+        if (min > max) return (min + max) / 2;
+        return Math.min(max, Math.max(min, v));
+    }
+
+    /* Увеличение вокруг точки (mx, my) в координатах окна:
+       место под пальцами не убегает */
+    function zoomAt(mx, my, ns) {
+        var S = modal.scrollTop;
+        var cx = (mx - wrap.offsetLeft - tx) / scale;
+        var cy = (my - (wrap.offsetTop - S) - ty) / scale;
+        scale = Math.min(MAX_S, Math.max(MIN_S, ns));
+        tx = clampTx(mx - wrap.offsetLeft - cx * scale, scale);
+        ty = clampTy(my - (wrap.offsetTop - S) - cy * scale, scale);
+        apply();
+    }
+
+    /* Возврат к 100%: то место биографии, на которое вы смотрите
+       (середина экрана в момент сведения), остаётся на месте */
+    function collapseToFull() {
+        if (scale === 1) return;
+        var S = modal.scrollTop;
+        var cyC = (S + modal.clientHeight / 2 - wrap.offsetTop - ty) / scale;
+        scale = 1; tx = 0; ty = 0;
+        apply();
+        var maxS = Math.max(0, modal.scrollHeight - modal.clientHeight);
+        modal.scrollTop = Math.max(0, Math.min(maxS, cyC + wrap.offsetTop - modal.clientHeight / 2));
+    }
+
+    function resetZoom() {
+        scale = 1; tx = 0; ty = 0;
+        wrap.style.transform = '';
+        overlay.classList.remove('zoomed');
+    }
+
+    function localPt(t) {
+        var r = modal.getBoundingClientRect();
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+
+    overlay.addEventListener('touchstart', function (e) {
+        if (!overlay.classList.contains('open')) return;
+        if (e.touches.length === 2) {
+            var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
+            var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            startDist = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1;
+            startScale = scale;
+            anchor = {
+                cx: (mx - wrap.offsetLeft - tx) / scale,
+                cy: (my - (wrap.offsetTop - modal.scrollTop) - ty) / scale
+            };
+            mode = 1;
+            e.preventDefault();
+        } else if (e.touches.length === 1 && scale > 1) {
+            mode = 2;
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+            startX = lastX; startY = lastY;
+            moved = false;
+        }
+    }, { passive: false });
+
+    overlay.addEventListener('touchmove', function (e) {
+        if (!overlay.classList.contains('open')) return;
+        if (mode === 1 && e.touches.length >= 2) {
+            var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
+            var d = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1;
+            var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            var ns = Math.min(MAX_S, Math.max(MIN_S, startScale * d / startDist));
+            scale = ns;
+            tx = clampTx(mx - wrap.offsetLeft - anchor.cx * ns, ns);
+            ty = clampTy(my - (wrap.offsetTop - modal.scrollTop) - anchor.cy * ns, ns);
+            apply();
+            e.preventDefault();
+        } else if (mode === 2 && e.touches.length === 1) {
+            var x = e.touches[0].clientX, y = e.touches[0].clientY;
+            if (Math.abs(x - startX) > 8 || Math.abs(y - startY) > 8) moved = true;
+            tx = clampTx(tx + x - lastX, scale);
+            ty = clampTy(ty + y - lastY, scale);
+            lastX = x; lastY = y;
+            apply();
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    /* Двойной тап: к 250% в точке тапа, повторный - обратно к 100%.
+       На фото, стрелках, крестике и ссылках не срабатывает. */
+    function handleTap(e) {
+        var t = e.changedTouches[0];
+        if (!t) return;
+        var now = Date.now();
+        var dbl = (now - lastTapTime < 350) &&
+                  Math.abs(t.clientX - lastTapX) < 44 &&
+                  Math.abs(t.clientY - lastTapY) < 44;
+        lastTapTime = now; lastTapX = t.clientX; lastTapY = t.clientY;
+        if (isInteractive(e.target)) return;
+        if (!dbl) return;
+        if (scale === 1) {
+            var p = localPt(t);
+            zoomAt(p.x, p.y, TAP_S);
+        } else {
+            collapseToFull();
+        }
+        lastTapTime = 0;
+    }
+
+    overlay.addEventListener('touchend', function (e) {
+        if (mode === 1) {
+            if (e.touches.length === 1) {
+                /* один палец остался после щипка - перетаскивание */
+                mode = 2;
+                lastX = e.touches[0].clientX;
+                lastY = e.touches[0].clientY;
+                startX = lastX; startY = lastY;
+                moved = false;
+            } else if (e.touches.length === 0) {
+                mode = 0;
+                suppressUntil = Date.now() + 400;
+                if (scale < 1.05) collapseToFull();
+            }
+        } else if (mode === 2) {
+            if (e.touches.length === 0) {
+                mode = 0;
+                if (moved) suppressUntil = Date.now() + 400;
+                if (!moved) handleTap(e);
+                if (scale < 1.05) collapseToFull();
+            } else if (e.touches.length === 1) {
+                lastX = e.touches[0].clientX;
+                lastY = e.touches[0].clientY;
+            }
+        } else if (e.touches.length === 0) {
+            handleTap(e);
+        }
+    });
+
+    overlay.addEventListener('touchcancel', function () {
+        mode = 0;
+        suppressUntil = Date.now() + 400;
+    });
+
+    /* iOS Safari: пока открыта карточка, страницу щипком не увеличиваем */
+    overlay.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+
+    /* После щипка гасим случайный клик по стрелке или фото */
+    overlay.addEventListener('click', function (e) {
+        if (Date.now() < suppressUntil) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    /* Масштаб сбрасывается при закрытии карточки */
+    if (window.MutationObserver) {
+        new MutationObserver(function () {
+            if (!overlay.classList.contains('open') && scale !== 1) resetZoom();
+        }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    /* При изменении окна увеличение удерживается в допустимых пределах */
+    window.addEventListener('resize', function () {
+        if (scale > 1) {
+            tx = clampTx(tx, scale);
+            ty = clampTy(ty, scale);
+            apply();
+        }
     });
 })();
 </script>
