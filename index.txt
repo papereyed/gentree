@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Генеалогическое древо</title>
     <style>
 
@@ -1277,6 +1278,41 @@ display: block; margin: 10px auto;
         body.tree-grab { cursor: grab; }
         body.tree-grabbing { cursor: grabbing; }
         body.tree-grabbing * { cursor: grabbing !important; }
+
+        /* ===== Смартфоны: карточка биографии как страница ===== */
+        @media (pointer: coarse) {
+            #person-modal {
+                width: 100%;
+                max-width: none;
+                height: 100vh;
+                height: 100dvh;
+                max-height: none;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 54px 16px 24px;
+                overflow-y: auto;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+            #person-modal-close {
+                position: fixed;
+                top: 10px;
+                right: 12px;
+                z-index: 10;
+                width: 46px;
+                height: 46px;
+                font-size: 30px;
+                color: #333;
+                background: rgba(255, 255, 255, 0.92);
+                border-radius: 50%;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            }
+            /* Стрелки слайд-шоу крупнее - удобнее попадать пальцем */
+            .pm-arrow { width: 44px; height: 44px; }
+        }
+
     </style>
 </head>
 <body>
