@@ -2648,7 +2648,7 @@ display: block; margin: 10px auto;
                     <div class="card" id="person-1001">
                         <div class="card-number">1001</div>
                         <div class="photo-frame">
-                            <img src="https://i.imgur.com/EtoAgon.png" alt="Фото">
+                            <img src="https://i.imgur.com/EtoAgon.pn g" alt="Фото">
                         </div>
                         <div class="info">
                             <div class="surname">Никифорова</div>
@@ -2701,7 +2701,7 @@ display: block; margin: 10px auto;
         <div class="card" id="person-1005">
             <div class="card-number">1005</div>
             <div class="photo-frame">
-                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/LukKirSerg.png" alt="Фото">
             </div>
             <div class="info">
                 <div class="surname">Лукьянов</div>
@@ -2750,7 +2750,7 @@ display: block; margin: 10px auto;
         <div class="card" id="person-1007">
             <div class="card-number">1007</div>
             <div class="photo-frame">
-                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/LukOlKir.png" alt="Фото">
             </div>
             <div class="info">
                 <div class="surname">Лукьянова</div>
