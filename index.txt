@@ -937,7 +937,7 @@ display: block; margin: 10px auto;
 #zoom-controls {
     position: fixed;
     left: 20px;
-    top: 20px;
+   bottom: 20px;
     z-index: 9998;
     display: flex;
     gap: 6px;
@@ -1237,25 +1237,6 @@ display: block; margin: 10px auto;
             left: var(--marriage-center);
             width: calc(var(--twig-pos-spouse-left) - var(--marriage-center));
         }
-        /* Карточка-герб 3333: 320x320, стоит свободно слева от пары 3000|3099,
-           без номера в углу и без подписи, без веточек. Сворачивается вместе с ветвью. */
-        .card-emblem {
-            position: absolute;
-            left: 50%;
-            top: -20px;
-            transform: translateX(calc(-100% - 320px));
-            width: 320px;
-            height: 320px;
-            padding: 0;
-        }
-        .card-emblem .photo-frame {
-            width: 100%;
-            height: 100%;
-        }
-        .card-emblem .card-number {
-            display: none;
-        }
-
         .root-3000 {
             transform: translateX(800px);
         }
@@ -1268,6 +1249,32 @@ display: block; margin: 10px auto;
            в развёрнутом виде стоит справа от корневой пары, в свёрнутом -
            остаётся единственным содержимым ветви на месте её коробки. */
         .root-3000 { position: relative; }
+
+        /* ===== Карточка-герб 3333: 320x320, слева от карточки 3000 =====
+           Положение: ветвь 3000 не свёрнута. left считается от центра ветви:
+           пара 3000|3099 шириной 400px стоит по центру, левый край карточки
+           3000 = центр - 200px; герб шириной 320px со зазором 100px:
+           left = центр - 200 - 100 - 320 = центр - 620px.
+           top: карточка 3000 высотой 260px (середина 130px), герб 320px
+           (середина 160px), чтобы середины совпали: top = 130 - 160 = -30px. */
+        .card-emblem {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            left: calc(50% - 620px);
+            top: -20px;
+        }
+        .card-emblem .card-number { display: none; }
+        .card-emblem .photo-frame {
+            width: 100%;
+            height: 100%;
+        }
+        /* Герб: картинки биографии идут одна над другой (слайд-шоу отключено
+           для 3333 в скрипте), каждая во всю ширину окна биографии */
+        #pm-bio img {
+            display: block;
+            margin: 10px auto;
+        }
         .collapse-btn {
             position: absolute;
             top: 0;
@@ -1421,12 +1428,10 @@ display: block; margin: 10px auto;
 
         <div class="tree-root root-3000 collapsed"><div class="collapse-btn" id="collapse-3000"><<<</div>
 
-            <!-- Карточка-герб 3333: своб. слева от пары 3000|3099, без веточек.
-                 Герб: вписать адрес картинки в src тега img ниже (раскомментировать). -->
+            <!-- Карточка-герб 3333: номер скрыт (нужен окну биографии), фото задаётся как img внутри photo-frame -->
             <div class="card card-emblem" id="person-3333">
                 <div class="card-number">3333</div>
-               <div class="photo-frame"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/gerbNik.png" alt="Герб рода"></div>
-
+             <div class="photo-frame"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/gerbNik.png" alt="Герб рода"></div>
             </div>
 
             <!-- Поколение 1: пара 3000|3099 -->
@@ -1440,7 +1445,7 @@ display: block; margin: 10px auto;
                         <div class="surname">Никифоров</div>
                         <div class="name">Владимир</div>
                         <div class="patronymic">Иванович</div>
-                        <div class="dates">(1815—1895)</div>
+                        <div class="dates">(1823—1895)</div>
                     </div>
                 </div>
                 <div class="marriage"></div>
@@ -1809,12 +1814,12 @@ display: block; margin: 10px auto;
                                     <div class="card" id="person-3036">
                                         <div class="card-number">3036</div>
                                         <div class="photo-frame">
-                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/NikNatVlad.png" alt="Фото">
                                         </div>
                                         <div class="info">
                                             <div class="surname">Никифорова</div>
                                             <div class="name">Наталья</div>
-                                            <div class="patronymic">Владимирова</div>
+                                            <div class="patronymic">Владимировна</div>
                                             <div class="dates">(1907-1977)</div>
                                         </div>
                                     </div>
@@ -1843,7 +1848,7 @@ display: block; margin: 10px auto;
                                                 <div class="surname">Солосина</div>
                                                 <div class="name">Нина</div>
                                                 <div class="patronymic">Ивановна</div>
-                                                <div class="dates">(1923)</div>
+                                                <div class="dates">(1923 - 1998)</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1852,13 +1857,13 @@ display: block; margin: 10px auto;
                                     <div class="card" id="person-3056">
                                         <div class="card-number">3056</div>
                                         <div class="photo-frame">
-                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/NikSergVl.png" alt="Фото">
                                         </div>
                                         <div class="info">
                                             <div class="surname">Никифоров</div>
                                             <div class="name">Сергей</div>
                                             <div class="patronymic">Владимирович</div>
-                                            <div class="dates">(1917-1945)</div>
+                                            <div class="dates">(1918-1945)</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1938,7 +1943,7 @@ display: block; margin: 10px auto;
                                                 <div class="surname">Толстых</div>
                                                 <div class="name">Евгений</div>
                                                 <div class="patronymic">Александрович</div>
-                                                <div class="dates">—</div>
+                                                <div class="dates">(1941-2006)</div>
                                             </div>
                                         </div>
                                         <div class="marriage"></div>
@@ -1988,7 +1993,7 @@ display: block; margin: 10px auto;
                                         <div class="surname">Никифоров</div>
                                         <div class="name">Юрий</div>
                                         <div class="patronymic">Николаевич</div>
-                                        <div class="dates">(1903-1977)</div>
+                                        <div class="dates">(1904-1977)</div>
                                     </div>
                                 </div>
                                 <div class="marriage"></div>
@@ -2018,7 +2023,7 @@ display: block; margin: 10px auto;
                                                 <div class="surname">Никифоров</div>
                                                 <div class="name">Никита</div>
                                                 <div class="patronymic">Юрьевич</div>
-                                                <div class="dates">(1935-1980)</div>
+                                                <div class="dates">(1935-1981)</div>
                                             </div>
                                         </div>
                                         <div class="marriage"></div>
@@ -2063,10 +2068,10 @@ display: block; margin: 10px auto;
                                                 <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
                                             </div>
                                             <div class="info">
-                                                <div class="surname">—</div>
-                                                <div class="name">Юрий</div>
-                                                <div class="patronymic">—</div>
-                                                <div class="dates">—</div>
+                                                <div class="surname">Андреев</div>
+                                                <div class="name">Леопольд</div>
+                                                <div class="patronymic">Георгиевич</div>
+                                                <div class="dates">(1923-2015)</div>
                                             </div>
                                         </div>
                                         <div class="marriage"></div>
@@ -4688,26 +4693,49 @@ if (window.visualViewport) {
 '10':  'лесопромышленник \n',
 '109':  'искусствовед \n',
 '32': 'Новикова Мария Ивановна (17 июня 1891 - 24 апреля 1946)\nШацкая мещанка Тамбовской губернии\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/01.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова и Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/08.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title=" Новикова Мария Ивановна и Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/06.IzValVas/01.IzValVas.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова, Евгения Васильевна Изосимова и Валентина Васильевна Изосимова"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/06.IzValVas/02.IzValVas.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Валентина Васильевна Изосимова и Мария Ивановна Новикова"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/04.IzVasVas/04.IzVasVas.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title=" Валентина Васильевна Изосимова, Изосимов Василий Васильевич и Новикова Мариея Ивановна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/04.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова и Новикова Анна Ивановна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/03.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/05.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/07.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title="Мария Ивановна Новикова и Владимирова Наталья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/03.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимирова Евгения Петровна(?), Владимиров Владимир Петрович, Новикова Мария Ивановна, Никифорова Екатерина Владимировна, Владимиров Петр Иванович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/09.NovMar.png " alt="Фото" data-href="https://ya.ru/archive/catalog/96485cfc-3bb1-41b7-becf-e767e970273d/83 " title="Запись в метрической книге о браке">',  
-'33': 'Новикова Анна Ивановна \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/04.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1fZaWvcF9bEX65nrq-W0OghBML3QMCzrU" title="Мария Ивановна Новикова и Новикова Анна Ивановна">',     
+'33': 'Новикова Анна Ивановна \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/04.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1fZaWvcF9bEX65nrq-W0OghBML3QMCzrU" title="Анна Ивановна с родной сестрой Марией Ивановной">',     
 '302': 'Владимиров Владимир Петрович \nСын Статскаго Советника. Юрист.\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/302.VladVladPetr/02.VlPetr.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1s-LrCIhfRiS6Uj2TRYAYj6DwHOo9LyLZ " title=" Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/01.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title=" Новикова Мария Ивановна и Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/08.NovMar.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1vxEH4fmOU3IDyy9oLM0wyiN00Zn_nsij " title=" Новикова Мария Ивановна и Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/302.VladVladPetr/04.VlPetr.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1s-LrCIhfRiS6Uj2TRYAYj6DwHOo9LyLZ " title=" Владимиров Владимир Петрович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/302.VladVladPetr/01.VlPetr.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1s-LrCIhfRiS6Uj2TRYAYj6DwHOo9LyLZ " title=" Владимиров Владимир Петрович и Владимирова Наталья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/32.NovMarIv/09.NovMar.png " alt="Фото" data-href="https://ya.ru/archive/catalog/96485cfc-3bb1-41b7-becf-e767e970273d/83 " title="Запись в метрической книге о браке"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/03.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимирова Евгения Петровна(?), Владимиров Владимир Петрович, Новикова Мария Ивановна, Никифорова Екатерина Владимировна, Владимиров Петр Иванович">',
 '1000': 'Владимиров Пётр Иванович \nДействительный статский советник, врач, член IV Государственной думы\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/01.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимиров Петр Иванович и Никифоров Касьян Владимирович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/02.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимиров Петр Иванович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/03.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимирова Евгения Петровна(?), Владимиров Владимир Петрович, Новикова Мария Ивановна, Никифорова Екатерина Владимировна, Владимиров Петр Иванович">',
 '1001': 'Никифорова Екатерина Владимировна (16 августа с.с. 1968 - 1944) с.Бабеево Темниковский уезд, Тамбовская губерния\n <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/03.VlPetrIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ZDmuj-vy9G5eqCKCHcnCglT-eW4hQl5v " title="Владимирова Евгения Петровна(?), Владимиров Владимир Петрович, Новикова Мария Ивановна, Никифорова Екатерина Владимировна, Владимиров Петр Иванович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1001.NikEkVlad/02.NikEkVlad.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/888eaad7-fc5d-4b20-8e8c-b022172b8c73/641 " title="Запись в метрической книге о рождении Никифоровой Екатерины Владимировны"> ',
-'3000': 'Никифоров Владимир Иванович (1815 - 1895) помещик поручик\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3000.NikVlIv/01.NikVlIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1hxHtzn7NgdFLV3-3eRztXN_d2PXtu8wh " title="Запись в метрической книге о смерти в возрасте 80 лет">',
+
+'3333': '<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/GerbNikiforovi.png" alt="Герб рода Никифоровых">\nДом Никифоровых в Лаврентьево<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/DomNik.png" alt="Дом Никифоровых в Лаврентьево"> ',
+'3099': 'Бакулина Надежда Ивановна (2ая четверть XIX века) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3099.BakNadIv/01.BakNadIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1hxHtzn7NgdFLV3-3eRztXN_d2PXtu8wh " title=" ">',
+'3000': 'Никифоров Владимир Иванович (10 июня 1823 – 20 марта 1895). помещик поручик\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3000.NikVlIv/01.NikVlIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/c375b3e2-2a5c-48bd-8fc1-8a4c579e4c36/750" title="Запись в метрической книге о смерти"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/PamNik.png " alt="Фото" title="Памятник Владимиру Ивановичу Никифорову в Лаврентьево"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/tablrodNik.png " alt="Фото" title="Древо рода Никифоровых">',
+
 '3011': 'Никифорова Елизавета Владимировна (1857) \n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3011.NikElizVl/01.NikElizVl.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/7f714d9d-a9cd-4880-9681-45558b7baf46/908" title="Запись в метрической книге о браке Никифоровой Елизаветы Владимировны и Шубина Николая Ивановича">',
 '3021': 'Шубин Николай Иванович (1845) \nПрокурор Екатеринбургского окружного суда, титулярный советник \n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3011.NikElizVl/01.NikElizVl.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/7f714d9d-a9cd-4880-9681-45558b7baf46/908" title="Запись в метрической книге о браке Никифоровой Елизаветы Владимировны и Шубина Николая Ивановича">',
 '3013': 'Никифорова Александра Владимировна (1866 - 1940) \n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3013.NikAlVl/01.NikAlVl.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/dff038da-085c-41c3-9161-66fac50775aa/513" title="Запись в метрической книге о браке Никифоровой Александры Владимировны и Френовского Николая Ефимовича">',
 '3023': 'Френовский Николай Ефимович (1855 - 1903) \nНадворный советник \n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3013.NikAlVl/01.NikAlVl.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/dff038da-085c-41c3-9161-66fac50775aa/513" title="Запись в метрической книге о браке Никифоровой Александры Владимировны и Френовского Николая Ефимовича">',
 '3015': 'Никифоров Касьян Владимирович(27 апреля с.с. 1871) с.Лаврентьево Темниковский уезд, Тамбовская губерния\nЗемский начальник Спасского уезда Тамбовской губернии  \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3015.NikKasVl/01.NikKasVl.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1KHu_kwKMfkcfK-Uv9wlHQH6X7ukkf4JK " title="Никифоров Касьян Владимирович и Хохлова Мария Павловна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/1000.VladPetrIv/01.VlPetrIv.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1KHu_kwKMfkcfK-Uv9wlHQH6X7ukkf4JK " title="Владимиров Петр Иванович и Никифоров Касьян Владимирович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3015.NikKasVl/02.NikKasVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/3bf8d1c3-a962-48a2-8516-f2a02b04ec9e/667 " title="Запись в метрической книге о рождении Никифорова Касьяна Владимировича">',
-'3016': 'Никифоров Владимир Владимирович (31 июня с.с.1874 - 1932)  с.Лаврентьево Темниковский уезд, Тамбовская губерния\nвысшее юридическое\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/01.NikVladVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/16CzQ24OfqTjRaGI-Y0rE_qhNufAykH5E " title=" Никифоров Владимир Владимирович и Веденяпина Елизавета Николаевна"><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/04.NikVladVl.png " alt="Фото" data-href=" https://yandex.ru/archive/catalog/cdeaa04f-29d1-4b59-8d63-454226676a76/793 " title="Запись в метрической книге о рождении Никифорова Владимира Владимировича"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/02.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Запись в метрической книге о браке Никифорова Владимира Владимировича и Веденяпиной Елизаветы Николаевны"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/03.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d82cc114-7b8b-48df-ae25-cc5fd1db72d8/134 " title="Запись в метрической книге о рождении сына Никифорова Анатолия Владимировича ">',
+'3016': 'Никифоров Владимир Владимирович (31 июня с.с.1874 - 1932)  с.Лаврентьево Темниковский уезд, Тамбовская губерния\nвысшее юридическое\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/01.NikVladVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/16CzQ24OfqTjRaGI-Y0rE_qhNufAykH5E " title=" Никифоров Владимир Владимирович и Веденяпина Елизавета Николаевна"><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/04.NikVladVl.png " alt="Фото" data-href=" https://yandex.ru/archive/catalog/cdeaa04f-29d1-4b59-8d63-454226676a76/793 " title="Запись в метрической книге о рождении Никифорова Владимира Владимировича"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/02.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Запись в метрической книге о браке">',
+'3026': 'Веденяпина Елизавета Николаевна (1879 - 1961(64)) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/01.NikVladVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1uEQTWgG1uttVEexHPvwIA_YuU96LAkhZ " title=" Елизавета Николаевна с мужем Никифоровым Владимиром Владимировичем "><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/02.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Елизавета Николаевна с детьми "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3026.VedElizNik/wifes.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Никифоровы (жены) \nЕлизавета, Мария, Зинаида"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/02.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Запись в метрической книге о браке">',
+
 '3017': 'Никифоров Николай Владимирович (11 декабря с.с.1875 - 1932)  с.Лаврентьево Темниковский уезд, Тамбовская губерния\nврач\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3017.NikNikVl/02.NikNikVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/b490467a-98f4-4f52-beba-cc36189cef02/773 " title="Запись в метрической книге о рождении Никифорова Николая Владимировича">',
+'3027': 'Григорьева Зинаида Леонидовна (1878-1954)\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3026.VedElizNik/wifes.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Никифоровы (жены) \nЕлизавета, Мария, Зинаида">',
+
+
 '3022': 'Арбузовский Дмитрий Владимирович \n полковник',
-'3025': 'Хохлова Мария Павловна \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3015.NikKasVl/01.NikKasVl.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1MD3wIh2QvR2gV_YpZZklPRoAJGJrRsCk " title="Никифоров Касьян Владимирович и Хохлова Мария Павловна">',
+'3025': 'Хохлова Мария Павловна \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3015.NikKasVl/01.NikKasVl.png" alt="Фото" data-href="https://drive.google.com/drive/folders/1MD3wIh2QvR2gV_YpZZklPRoAJGJrRsCk " title="Мария Павловна с мужем Никифоровым Касьяном Владимировичем"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3026.VedElizNik/wifes.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Никифоровы (жены) \nЕлизавета, Мария, Зинаида">',
 '3034': 'Леман Николай Павлович \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3034.LemNikPav/01.LemNikPav.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/12pWxasXQu51mVHbJj4obrDlAnZvetTQh " title=" Леман Николай Павлович и Селезнева Елизавета Сергеевна ">',
 '3044': 'Селезнёва Елизавета Сергеевна \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3034.LemNikPav/01.LemNikPav.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/12pWxasXQu51mVHbJj4obrDlAnZvetTQh " title=" Леман Николай Павлович и Селезнева Елизавета Сергеевна ">',
-'3026': 'Веденяпина Елизавета Николаевна (1879 - 1961(64)) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/01.NikVladVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1uEQTWgG1uttVEexHPvwIA_YuU96LAkhZ " title=" Никифоров Владимир Владимирович и Веденяпина Елизавета Николаевна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/02.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/53840d9b-5602-4e9a-a127-054bf9c17f33/120 " title="Запись в метрической книге о браке Никифорова Владимира Владимировича и Веденяпиной Елизаветы Николаевны"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/03.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d82cc114-7b8b-48df-ae25-cc5fd1db72d8/134 " title="Запись в метрической книге о рождении Никифорова Анатолия Владимировича ">',
-'3046': 'Никифоров Анатолий Владимирович (1 октября с.с. 1902 - 1991)  с.Бабеево Темниковский уезд, Тамбовская губерния \nКарточка на сайте "Память народа" <a href="https://pamyat-naroda.ru/heroes/person-hero91049059"target="_blank" rel="noopener noreferrer">ссылка</a><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/01.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Никифоров Анатолий Владимирович и Солосина Нина Ивановна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/03.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d82cc114-7b8b-48df-ae25-cc5fd1db72d8/134 " title="Запись в метрической книге о рождении Никифорова Анатолия Владимировича ">',
-'3099': 'Бакулина Надежда Ивановна (2ая четверть XIX века) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3099.BakNadIv/01.BakNadIv.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1hxHtzn7NgdFLV3-3eRztXN_d2PXtu8wh " title=" ">',
-'3146': 'Солосина Нина Ивановна \nКрёстная Изосимова Михаила Алексеевича\n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/01.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Никифоров Анатолий Владимирович и Солосина Нина Ивановна">',
+
+
+'3036': 'Никифорова Наталья Владимировна (1907 - 1977)  г.Темников Тамбовская губерния \n <img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/02.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Наталья Владимировна с мамой и братьями Сергеем и Анатолием ">',
+'3056': 'Никифоров Сергей Владимирович (6 августа 1918 - 4 февраля 1945)  г.Темников Тамбовская губерния \nКарточка на сайте "Память народа" <a href="https://pamyat-naroda.ru/heroes/person-hero102779766"target="_blank" rel="noopener noreferrer">ссылка</a><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/02.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Сергей Владимирович с мамой, сестрой Натальей и братом Анатолием ">',
+'3046': 'Никифоров Анатолий Владимирович (14 октября(1 октября с.с.) 1902 - 1 января 1991)  с.Бабеево Темниковский уезд, Тамбовская губерния \nКарточка на сайте "Память народа" <a href="https://pamyat-naroda.ru/heroes/person-hero91049059"target="_blank" rel="noopener noreferrer">ссылка</a><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/02.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Анатолий Владимирович с мамой, сестрой Натальей и братом Сергеем "><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/01.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Никифоров Анатолий Владимирович и Солосина Нина Ивановна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3016.NikVlVl/03.NikVladVl.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d82cc114-7b8b-48df-ae25-cc5fd1db72d8/134 " title="Запись в метрической книге о рождении">',
+'3146': 'Солосина Нина Ивановна (14 января 1923 - 28 мая 1998) г.Москва\nКарточка на сайте "Память народа" <a href="https://pamyat-naroda.ru/heroes/person-hero99089196/"target="_blank" rel="noopener noreferrer">ссылка</a>\nКрёстная Изосимова Михаила Алексеевича\n<img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/3046.NikAnVl/01.NikAnVl.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1q7lN-hqqqRWM3vNSpKzL1-mSdkvqDFnK" title=" Никифоров Анатолий Владимирович и Солосина Нина Ивановна">',
+
+'3047': 'Никифоров Юрий Николаевич (27 января 1904 - 8 ноября 1977) \nСоветский специалист в области строительной техники, руководитель лаборатории Всесоюзного научно-исследовательского института железнодорожного строительства и проектирования (ВНИИЖДСиП)\nЛауреат Сталинской (Государственной) премии СССР за разработку и внедрение в строительство клееных деревянных конструкций',
+'3067': 'Кутская Ирина Николаевна (2 июня 1910 - 31 октября 1967) инженер-химик\n',
+
+'3147': 'Никифоров Никита Юрьевич (8 марта 1935 — 7 ноября 1981) \n',
+'3247': 'Дмитриева Людмила Ивановна (19 декабря 1941 - ) \nинститут культуры',
+'3347': 'Никифорова Мария Никитична (15 апреля 1967) \n',
+
+'3167': 'Никифорова Наталья Юрьевна \n',
+'3267': 'Андреев Леопольд Георгиевич \n',
+
+
 '2000': 'протоиерей Кадомского женского монастыря  ',
 '2011': ' \n',
 '2015': ' служащая\n',
@@ -4717,7 +4745,8 @@ if (window.visualViewport) {
 
 '2100': 'Саввинский Иван Иосифович (1856-1918)Тамбовская губ., Спасский уезд, с. Малышевы Дуброки\n протоиерей, член Астраханской Духовной консистории, последний настоятель Астраханского Кафедрального Успенского Собора в Кремле, просветитель и общественный деятель. \n Биография на сайте Духовенства Русской Православной Церкви в ХХ веке <a href=" https://pravoslavnoe-duhovenstvo.ru/person/15187/"target="_blank" rel="noopener noreferrer">ссылка</a> \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvDmIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/041b4e22-f0ea-410c-b805-df7f267e1a2c/106 " title="Запись в метрической книге о рождении сына Дмитрия "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSofIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/8114eb6c-004c-4941-a696-6bcf23e672af/32 " title="Запись в метрической книге о рождении дочери Софии "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvVladIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении сына Владимира"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNatIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/a163edb5-aedb-4677-b1a7-394a532a80ad/35 " title="Запись в метрической книге о рождении дочери Натальи "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNonnaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/a6a69232-b648-46b3-b4da-a0278aa2d355/9 " title="Запись в метрической книге о рождении дочери Нонны "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvZoyaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d2d125f2-c7ea-45a1-8f7c-f9b2b4a71bd8/12 " title="Запись в метрической книге о рождении дочери Зои "><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvAleksIv.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении сына Алексея "> ',
 '2010': 'Владимирова Евгения Ивановна (1864) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvDmIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/041b4e22-f0ea-410c-b805-df7f267e1a2c/106 " title="Запись в метрической книге о рождении сына Дмитрия "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSofIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/8114eb6c-004c-4941-a696-6bcf23e672af/32 " title="Запись в метрической книге о рождении дочери Софии "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvVladIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении сына Владимира "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNatIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/163edb5-aedb-4677-b1a7-394a532a80ad/35 " title="Запись в метрической книге о рождении дочери Натальи "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNonnaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/a6a69232-b648-46b3-b4da-a0278aa2d355/9 " title="Запись в метрической книге о рождении дочери Нонны "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvZoyaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d2d125f2-c7ea-45a1-8f7c-f9b2b4a71bd8/12 " title="Запись в метрической книге о рождении дочери Зои "><img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvAleksIv.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении сына Алексея "> ',
-'2101': 'Саввинский Дмитрий Иванович (18 ноября с.с.1891) г.Астрахань \nокончил Астраханское духовное училище по 2-му разряду (в 1906) и Астраханскую духовную семинарию по 2-му разряду (1913) \nфилолог \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvDmIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/041b4e22-f0ea-410c-b805-df7f267e1a2c/106 " title="Запись в метрической книге о рождении "> ',
+
+'2101': 'Саввинский Дмитрий Иванович (18 ноября с.с.1891) г.Астрахань \nокончил Астраханское духовное училище по 2-му разряду (в 1906) и Астраханскую духовную семинарию по 2-му разряду (1913) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvDmIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/041b4e22-f0ea-410c-b805-df7f267e1a2c/106 " title="Запись в метрической книге о рождении "> ',
 '2102': 'Саввинская Софья Ивановна (17 марта с.с 1890)  г.Астрахань\nфилолог \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSofIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/8114eb6c-004c-4941-a696-6bcf23e672af/32 " title="Запись в метрической книге о рождении"> ', 
 '2103': 'Саввинский Пётр Иванович  \n ',
 '2104': 'Саввинская Руфина Ивановна\n \n ', 
@@ -4745,8 +4774,8 @@ if (window.visualViewport) {
 '401': 'Изосимов Леонид Васильевич (7 июня 1921 - 14 мая 1963) с.Кадом, Рязанская Область \n инженер.  ВВИА имени Н. Е. Жуковского. золотая медаль \nКарточка на сайте "Память народа" <a href=" https://pamyat-naroda.ru/heroes/person-hero93984631/ "target="_blank" rel="noopener noreferrer">ссылка</a> \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/01.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title="Изосимов Владимир Васильевич, Изосимов Леонид Васильевич и Изосимов Александр Васильевич "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/06.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1J0RAbVb-ENuPElOGR1Y--bky4fb1NvZ6 " title="Изосимов Леонид Васильевич с сыном Изосимовым Алексеем Леонидовичем"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/04.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title=" Изосимов Леонид Васильевич и Владимирова Софья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/05.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title=" Изосимов Леонид Васильевич"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/02.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title=" Изосимов Леонид Васильевич"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/03.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1rnn0bUxpauYSu0hjsydOp1Qah9xoYPtW " title="Изосимов Леонид Васильевич ">',
 '411': 'Владимирова Софья Владимировна (20 февраля 1923 - 6 мая 1973) г. Темников, Мордовская АССР \n инженер-электрохимик \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/04.LeoVasIz.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ALg0rrjgj0-VP0aBEAOgegQhGyD2_-aN " title=" Изосимов Леонид Васильевич и Владимирова Софья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/411.VladSofVl/01.VladSofVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ALg0rrjgj0-VP0aBEAOgegQhGyD2_-aN " title=" Владимирова Софья Владимировна"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/411.VladSofVl/02.VladSofVl.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1ALg0rrjgj0-VP0aBEAOgegQhGyD2_-aN " title=" Владимирова Софья Владимировна с сыном Изосимовым Алексеем Леонидовичем">',
 '421': 'Изосимов Алексей Леонидович \n (15 марта 1962 - 24 июня 2021) г.Москва\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/421.IzAlLeo/01.IzAlLeo.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1J0RAbVb-ENuPElOGR1Y--bky4fb1NvZ6 " title="Изосимов Алексей Леонидович"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/421.IzAlLeo/02.IzAlLeo.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1J0RAbVb-ENuPElOGR1Y--bky4fb1NvZ6 " title="Изосимов Алексей Леонидович">',
-'423': 'Изосимов Виталий Владимирович (7 августа 1961) \n \nврач ',
-'431': 'Генсиоровская Светлана Анатольевна 26 июня 1960 г.Благовещенск\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/431.GensSvAn/01.GensSvAn.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1an2G1aIQ0UoqND13i3goVfzjoXFdYR4B " title="Родители. Генсиоровский Анатолий Валентинович(3.05.1937 г.Одесса - 15.06.2009) и Рубаник Лидия Васильевна(2.10.1937 г.Учкурган, Узбекистан - 21.06.2021). Киев 1959 "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/431.GensSvAn/02.GensSvAn.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1an2G1aIQ0UoqND13i3goVfzjoXFdYR4B" title="С родной сестрой Леной. Хабаровск 1968">',
+'423': 'Изосимов Виталий Владимирович (7 августа 1961) \n',
+'431': 'Генсиоровская Светлана Анатольевна 26 июня 1960 г.Благовещенск\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/431.GensSvAn/01.GensSvAn.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1an2G1aIQ0UoqND13i3goVfzjoXFdYR4B " title="Родители. Киев 1959г. \nГенсиоровский Анатолий Валентинович (3.05.1937 - 15.06.2009), родился в г.Одессе \nРубаник Лидия Васильевна (2.10.1937 - 21.06.2021), родилась в г.Учкургане, Узбекистан "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/431.GensSvAn/02.GensSvAn.png " alt="Фото" data-href="https://drive.google.com/drive/folders/1an2G1aIQ0UoqND13i3goVfzjoXFdYR4B" title="С родной сестрой Леной. Хабаровск 1968">',
 '451': 'Изосимов Александр Алексеевич \n(19марта 1986) г.Москва',
 '433': 'Изосимов Владимир Владимирович (5 мая 1968)',
 '402': 'инженер-экономист, кандидат наук. НИИ путей сообщения \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/401.LeoVasIz/01.LeoVasIz.png " alt="Фото" data-href=" https://drive.google.com/drive/folders/1vPq-WMLVqlctMsuYy_FdhQdTRPXfhsjl " title="Изосимов Владимир Васильевич, Изосимов Леонид Васильевич и Изосимов Александр Васильевич "><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/04.IzVasVas/02.IzVasVas.png" alt="Фото" data-href=" https://drive.google.com/drive/folders/1vPq-WMLVqlctMsuYy_FdhQdTRPXfhsjl " title="Владимир, Леонид, Александр, Галина Дмитриевна и Василий Васильевич"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/04.IzVasVas/03.IzVasVas.png" alt="Фото" data-href=" https://drive.google.com/drive/folders/1vPq-WMLVqlctMsuYy_FdhQdTRPXfhsjl " title="Александр Васильевич Изосимов, Галина Дмитриевна и Василий Васильевич"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/40.GalDmPon/GalDm4.png" alt="Фото" data-href=" https://drive.google.com/drive/folders/1vPq-WMLVqlctMsuYy_FdhQdTRPXfhsjl " title="Александр Васильевич Изосимов, Владимиров Михаил Владимирович, Изосимов Владимир Васильевич, Галина Дмитриевна, Владимирова Софья Владимировна и Алексей Леонидович Изосимов"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/04.IzVasVas/06.IzVasVas.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/00a55e9d-fb1b-4ec6-a738-a3cf5c562a7d/390" title="Запись в метрической книге о рождении Александра">',
@@ -4804,13 +4833,28 @@ if (window.visualViewport) {
         var numText = num ? num.textContent.trim() : '';
 
         elNum.textContent = 'Карточка № ' + numText;
-        elName.textContent = fillName(card) || 'Имя неизвестно';
-        elDates.textContent = dates ? (dates.textContent.trim() || '—') : '—';
+        /* Карточка-герб 3333: без строки имени и без строки дат.
+           У обычных карточек всё как раньше. */
+        var isEmblem = card.classList.contains('card-emblem');
+        var fname = fillName(card);
+        if (fname && !isEmblem) {
+            elName.textContent = fname;
+            elName.style.display = '';
+        } else {
+            elName.textContent = '';
+            elName.style.display = 'none';
+        }
+        if (!isEmblem) {
+            elDates.textContent = dates ? (dates.textContent.trim() || '—') : '—';
+            elDates.style.display = '';
+        } else {
+            elDates.style.display = 'none';
+        }
         elBio.innerHTML = bioDict[numText] || 'Информация пока не заполнена.';
 
         /* ===== Сборка слайд-шоу из картинок биографии ===== */
         var bioImgs = elBio.querySelectorAll('img');
-        if (bioImgs.length) {
+        if (!isEmblem && bioImgs.length) {
             var box = document.createElement('div');
             box.className = 'pm-slideshow';
             var frame = document.createElement('div');
@@ -4868,6 +4912,18 @@ if (window.visualViewport) {
             prev.addEventListener('click', function () { showSlide(cur - 1); });
             next.addEventListener('click', function () { showSlide(cur + 1); });
             showSlide(0);
+        }
+
+        /* Герб: картинки остаются в тексте биографии одна над другой,
+           тап по картинке открывает ссылку из data-href */
+        if (isEmblem) {
+            var bioImgs2 = elBio.querySelectorAll('img');
+            for (var k = 0; k < bioImgs2.length; k++) {
+                bioImgs2[k].style.cursor = 'pointer';
+                bioImgs2[k].addEventListener('click', function () {
+                    window.open(this.getAttribute('data-href') || this.src, '_blank');
+                });
+            }
         }
 
         overlay.classList.add('open');
