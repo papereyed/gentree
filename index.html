@@ -23,15 +23,24 @@
         /* Балка ряда 2000: от веточки 2010 до веточки пары 1000-1001
    (ветка — третий ребёнок ряда: 2 карточки по 200 + 2 зазора по 100) */
         
-/* Ряд 2101-2109 шире пары 2100-2010: центр под узлом брака ((440 - 2600) / 2) */
+/* Ряд 2105-2108 шире пары 2100-2010: поля (7190px) ставит скрипт centerRows,
+   балка — по крайним веточкам ряда */
                       #children-of-couple-2010::before {
             left: var(--twig-pos);
-            right: 340px;
+            right: var(--twig-pos); /* правый край — веточка 2108 (последняя в ряду) */
+        }
+
+        /* Балки над 24151 и 24152 нет: дети не родные, соединяются только со своими узлами брака */
+        #children-of-couple-2405::before {
+            width: 0;
         }
 
 
+        /* Левый край — над веточкой пары 2010 (кровная карточка справа):
+           точное значение ставит скрипт (зависит от зазора 3280 перед держателем),
+           3620px — запасной вариант, пока скрипт не отработал */
         #children-of-2000::before {
-            left: 1580px;
+            left: var(--beam-left-2000, 3620px);
             right: 340px;
         }
 
@@ -88,7 +97,7 @@ padding-left: 300px;
 }
 /* Контейнеры и линии не перехватывают курсор —
    hover и клик всегда доходят до карточки */
-.children-row, .child, .couple, .marriage, .stem {
+.children-row, .child, .couple, .marriage, .stem, .stem-dual {
     pointer-events: none;
 }
 .card, .card .card-number, .card .photo-frame, .card .info {
@@ -1106,6 +1115,7 @@ display: block; margin: 10px auto;
 #couple-2120 .marriage::before,
 #couple-2121 .marriage::before,
 #couple-2122 .marriage::before,
+#couple-2104 .marriage::before,
 #couple-2013 .marriage::before,
 #couple-3000 .marriage::before,
 #couple-3014 .marriage::before,
@@ -1143,6 +1153,13 @@ display: block; margin: 10px auto;
     width: calc(var(--twig-pos-spouse-left) - var(--marriage-center));
 }
 
+        /* Ряд 2104: единственный ребёнок — пара 21042-21041, веточка справа (spouse-left).
+           Балка от ствола пары 2104 (ось брака 220px) к веточке 21041 (340px) */
+        #children-of-couple-2104::before {
+            left: var(--marriage-center);
+            width: calc(var(--twig-pos-spouse-left) - var(--marriage-center));
+        }
+
 
         /* Ряд 2120-2122: балка по краям веточек (пары) */
         #children-of-couple-2109::before {
@@ -1152,7 +1169,13 @@ display: block; margin: 10px auto;
 
 
         /* Вертикаль от узла брака пары 2105-2305 вниз */
-        #couple-2105 .marriage::before {
+        /* Вертикаль от узла брака пары 2106-21061 вниз (кровная карточка справа) */
+        #couple-2105 .marriage::before,
+        #couple-2106 .marriage::before,
+        #couple-21062 .marriage::before,
+        #couple-21362 .marriage::before,
+        #couple-21063 .marriage::before,
+        #couple-21363 .marriage::before {
             content: '';
             position: absolute;
             left: 50%;
@@ -1163,10 +1186,196 @@ display: block; margin: 10px auto;
             background: #000000;
         }
 
+        #couple-2107 .marriage::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: var(--gap-line);
+            background: #000000;
+        }
+
+        #couple-2207 .marriage::before,
+        #couple-22073 .marriage::before,
+        #couple-21041 .marriage::before,
+        #couple-2108 .marriage::before,
+        #couple-21082 .marriage::before,
+        #couple-21083 .marriage::before,
+        #couple-21085 .marriage::before,
+        #couple-21189 .marriage::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: var(--gap-line);
+            background: #000000;
+        }
+
+        /* Ряд детей 21663 (21763/21863/21963): без пары-родителя,
+           центрируем вручную: ряд 800px под карточкой 200px */
+        #children-of-21663 {
+            width: max-content;
+            margin-left: -300px;
+            margin-right: -300px;
+        }
+        #children-of-21663::before {
+            left: var(--twig-pos);
+            right: var(--twig-pos);
+        }
+
+        /* Ряд 2207 (дети пары 2207-22071): шире пары (740 > 440): поля -150px,
+   балка от веточки 22072 (ось 100px) до веточки кровной карточки 22073 (ось 400px) */
+#children-of-couple-2207 {
+    width: max-content;
+    margin-left: -150px;
+    margin-right: -150px;
+}
+#children-of-couple-2207::before {
+    left: var(--twig-pos);
+    right: 340px;
+}
+
+/* Ряд детей 22073 (22075/22076): шире пары 22073-22074 (500 > 440):
+   поля -30px, балка от веточки 22075 (ось 100px) до веточки 22076 (ось 400px) */
+#children-of-couple-22073 {
+    width: max-content;
+    margin-left: -30px;
+    margin-right: -30px;
+}
+#children-of-couple-22073::before {
+    left: var(--twig-pos);
+    right: var(--twig-pos);
+}
+
+/* Ряд детей 2122: два ребёнка 2250 и 22501 (500 > 440):
+   поля -30px, балка от веточки 2250 (ось 100px) до веточки 22501 (ось 400px) */
+#children-of-couple-2122 {
+    width: max-content;
+    margin-left: -30px;
+    margin-right: -30px;
+}
+#children-of-couple-2122::before {
+    left: var(--twig-pos);
+    right: var(--twig-pos);
+}
+
+/* Ряд детей 2108: 21082 — пара с мужем слева (440) + зазор 200 + 21083 — пара с мужем слева (440) = 1080 > 440:
+   поля -320px, балка от веточки пары 21082 (spouse-left, ось 340px) до веточки пары 21083 (ось 980px) */
+#children-of-couple-2108 {
+    width: max-content;
+    margin-left: -320px;
+    margin-right: -320px;
+}
+#children-of-couple-2108::before {
+    left: var(--twig-pos-spouse-left);
+    right: var(--twig-pos);
+}
+
+/* Ряд 21083: сын 21089 (200) + зазор 100 + пара 21189-21190 (440) = 740 > 440:
+   поля -150px, балка от веточки 21089 (ось 100px) до веточки кровной 21189 (ось 400px) */
+#children-of-couple-21083 {
+    width: max-content;
+    margin-left: -150px;
+    margin-right: -150px;
+}
+#children-of-couple-21083::before {
+    left: var(--twig-pos);
+    right: 340px;
+}
+
+/* Ряд детей 21082: единственный ребёнок — пара 21086-21085 (spouse-left).
+   Колено: от оси брака 21082 (220px) к веточке пары (340px) */
+#children-of-couple-21082::before {
+    left: var(--marriage-center);
+    width: calc(var(--twig-pos-spouse-left) - var(--marriage-center));
+}
+
+/* Балка ряда 2107: от веточки 2207 (ось 100px) к стволу пары 2107-21071 (ось 220px) */
+#children-of-couple-2107::before {
+    left: var(--twig-pos);
+    right: var(--marriage-center);
+}
+
+/* ===== Двойной брак 2405: мужья по бокам ===== */
+
+        /* Вертикали от ОБОИХ узлов брака тройки 24051-2405-24052 вниз
+           (правило вешается на оба элемента .marriage внутри пары) */
+        #couple-2405 .marriage::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: var(--gap-line);
+            background: #000000;
+        }
+
+        /* Двойной стем: две вертикали под осями браков —
+           левая на --marriage-center (220), правая на 460 от левого края тройки */
+        .stem-dual {
+            position: relative;
+            height: var(--gap-stem);
+            width: 100%;
+        }
+        .stem-dual::before,
+        .stem-dual::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: #000000;
+        }
+        .stem-dual::before {
+            left: var(--marriage-center);
+            margin-left: -1px;
+        }
+        .stem-dual::after {
+            left: calc(2 * var(--card-w) + 3 * var(--marriage-w) / 2);
+            margin-left: -1px;
+        }
+
+        /* Балка ряда детей 2105: левый край над веточкой 2205 (100px),
+           правый — над веточкой тройки, которая падает в центр карточки 2405
+           (веточка на 340px от левого края тройки = 340px от правого края ряда) */
+        #children-of-couple-2105::before {
+            left: var(--twig-pos);
+            right: var(--twig-pos-spouse-left);
+        }
+
+        /* Балка ряда детей 21062: правый край над веточкой пары 21362 (кровная карточка слева) */
+        #children-of-couple-21062::before {
+            left: var(--twig-pos);
+            right: var(--twig-pos-spouse-left);
+        }
+
+        /* Балка ряда детей 2106: правый край над веточкой тройки 21063
+           (кровная карточка в центре тройки, веточка на 340px от правого края ряда) */
+        #children-of-couple-2106::before {
+            right: var(--twig-pos-spouse-left);
+        }
+
+        /* Тройка 21063: дети правого брака 21563 и 21663 —
+           балка ряда от оси правого брака до веточки 21663.
+           Оси браков в координатах ряда: 220+180=640 и 460+180=640 (совпадают
+           с левым краем веточки 21563: 300+200+40+100=640). Правый край —
+           над веточкой 21663: 840+100=940 = 1040-100 (var(--twig-pos)) */
+        #children-of-couple-21063::before {
+            left: 640px;
+            right: var(--twig-pos);
+        }
+
         /* Однодетные ряды 2120/2121/2122: без горизонтальной балки */
         #children-of-couple-2120::before,
         #children-of-couple-2121::before,
-        #children-of-couple-2122::before,
+        #children-of-couple-21041::before,
+        #children-of-couple-21085::before,
+        #children-of-couple-21189::before,
         #children-of-couple-3014::before,
         #children-of-couple-3034::before,
         #children-of-couple-3035::before,
@@ -2150,7 +2359,7 @@ display: block; margin: 10px auto;
 
             <!-- Поколение 2: семья 1000-1001 со всеми потомками -->
             <div class="children-row" id="children-of-2000">
-                <div class="child spouse-left" style="margin-left: 1240px;">
+                <div class="child spouse-left" style="margin-left: 3280px;">
                     <div class="couple" id="couple-2010">
                         <div class="card" id="person-2100">
                             <div class="card-number">2100</div>
@@ -2170,13 +2379,13 @@ display: block; margin: 10px auto;
                         <div class="card" id="person-2010">
                             <div class="card-number">2010</div>
                             <div class="photo-frame">
-                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/VlEvgIv3.png" alt="Фото">
                             </div>
                             <div class="info">
                                 <div class="surname">Владимирова</div>
                                 <div class="name">Евгения</div>
                                 <div class="patronymic">Ивановна</div>
-                                <div class="dates">(1864)</div>
+                                <div class="dates">(1864-1944)</div>
                             </div>
                         </div>
                     </div>
@@ -2185,66 +2394,6 @@ display: block; margin: 10px auto;
 
                     <div class="children-row" id="children-of-couple-2010">
                         <div class="child">
-                            <div class="card" id="person-2101">
-                                <div class="card-number">2101</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
-                                </div>
-                                <div class="info">
-                                    <div class="surname">Саввинский</div>
-                                    <div class="name">Дмитрий</div>
-                                    <div class="patronymic">Иванович</div>
-                                    <div class="dates">(1891)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2102">
-                                <div class="card-number">2102</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
-                                </div>
-                                <div class="info">
-                                    <div class="surname">Саввинская</div>
-                                    <div class="name">Софья</div>
-                                    <div class="patronymic">Ивановна</div>
-                                    <div class="dates">(1889)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2103">
-                                <div class="card-number">2103</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
-                                </div>
-                                <div class="info">
-                                    <div class="surname">Саввинский</div>
-                                    <div class="name">Пётр</div>
-                                    <div class="patronymic">Иванович</div>
-                                    <div class="dates">(1895)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2104">
-                                <div class="card-number">2104</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
-                                </div>
-                                <div class="info">
-                                    <div class="surname">Саввинская</div>
-                                    <div class="name">Руфина</div>
-                                    <div class="patronymic">Ивановна</div>
-                                    <div class="dates">(1901)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="child" style="margin-left: 100px;">
                             <div class="couple" id="couple-2105">
                             <div class="card" id="person-2105">
                                 <div class="card-number">2105</div>
@@ -2255,7 +2404,7 @@ display: block; margin: 10px auto;
                                     <div class="surname">Саввинский</div>
                                     <div class="name">Владимир</div>
                                     <div class="patronymic">Иванович</div>
-                                    <div class="dates">(1887 - 1918(?))</div>
+                                    <div class="dates">(1887-1918(?))</div>
                                 </div>
                             </div>
 
@@ -2275,7 +2424,7 @@ display: block; margin: 10px auto;
                                 </div>
                             </div>
 
-                            <!-- Дети 2205 и 2405 от пары 2105-2305 -->
+                            <!-- Дети 2205 и 2405 (2405 — с двумя браками) от пары 2105-2305 -->
                             <div class="stem"></div>
 
                             <div class="children-row" id="children-of-couple-2105">
@@ -2294,129 +2443,654 @@ display: block; margin: 10px auto;
                                     </div>
                                 </div>
 
-                                <div class="child" style="margin-left: 100px;">
-                                    <div class="card" id="person-2405">
-                                        <div class="card-number">2405</div>
-                                        <div class="photo-frame">
-                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                                <div class="child spouse-left" style="margin-left: 100px;">
+                                    <!-- Двойной брак 2405: первый муж 24051 слева, второй 24052 справа.
+                                         Кровная карточка 2405 в центре; веточка (spouse-left) падает в её центр (340px).
+                                         От каждого узла брака вниз идёт своя ветка: 24151 и 24152. -->
+                                    <div class="couple" id="couple-2405">
+                                            <div class="card" id="person-24051">
+                                                <div class="card-number">24051</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">—</div>
+                                                    <div class="name">Михаил</div>
+                                                    <div class="patronymic">—</div>
+                                                    <div class="dates">—</div>
+                                                </div>
+                                            </div>
+                                            <div class="marriage"></div>
+                                            <div class="card" id="person-2405">
+                                                <div class="card-number">2405</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Саввинская</div>
+                                                    <div class="name">Ольга</div>
+                                                    <div class="patronymic">Владимировна</div>
+                                                    <div class="dates">(1919-1994)</div>
+                                                </div>
+                                            </div>
+                                            <div class="marriage"></div>
+                                            <div class="card" id="person-24052">
+                                                <div class="card-number">24052</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Чугунув</div>
+                                                    <div class="name">Виктор</div>
+                                                    <div class="patronymic">Григорьевич</div>
+                                                    <div class="dates">(1917-1991)</div>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <!-- Двойной стем: две вертикали под осями обоих браков (220 и 460) -->
+                                    <div class="stem-dual"></div>
+
+                                    <!-- Дети двух браков: 24151 слева, 24152 справа (у неё ребёнок 24252) -->
+                                    <div class="children-row" id="children-of-couple-2405">
+                                        <div class="child">
+                                            <div class="card" id="person-24151">
+                                                <div class="card-number">24151</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">—</div>
+                                                    <div class="name">Владимир</div>
+                                                    <div class="patronymic">Михайлович</div>
+                                                    <div class="dates">(1942-1943)</div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="info">
-                                            <div class="surname">Саввинская</div>
-                                            <div class="name">Ольга</div>
-                                            <div class="patronymic">Владимировна</div>
-                                            <div class="dates">(1919-1994)</div>
+                                        <div class="child" style="margin-left: 40px;">
+                                            <div class="card" id="person-24152">
+                                                <div class="card-number">24152</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Мейкшане</div>
+                                                    <div class="name">Татьяна</div>
+                                                    <div class="patronymic">Викторовна</div>
+                                                    <div class="dates">(1957)</div>
+                                                </div>
+                                            </div>
+                                            <div class="stem"></div>
+                                            <div class="children-row">
+                                                <div class="child">
+                                                <div class="card" id="person-24252">
+                                                    <div class="card-number">24252</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Мейкшане</div>
+                                                        <div class="name">Татьяна</div>
+                                                        <div class="patronymic">—</div>
+                                                        <div class="dates">(1985)</div>
+                                                    </div>
+                                                </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2106">
-                                <div class="card-number">2106</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                <div class="child spouse-left" style="margin-left: 100px;">
+                            <!-- 2102: муж 21021 слева, кровная карточка справа (веточка spouse-left) -->
+                            <div class="couple" id="couple-2102">
+                                <div class="card" id="person-21021">
+                                    <div class="card-number">21021</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Шмеллинг</div>
+                                        <div class="name">Павел</div>
+                                        <div class="patronymic">Николаевич</div>
+                                        <div class="dates">(?—1966)</div>
+                                    </div>
                                 </div>
-                                <div class="info">
-                                    <div class="surname">Саввинская</div>
-                                    <div class="name">Наталья</div>
-                                    <div class="patronymic">Ивановна</div>
-                                    <div class="dates">(1893)</div>
-                                </div>
-                            </div>
 
-                            <!-- Ребёнок 2206 у 2106 -->
-                            <div class="stem"></div>
+                                <div class="marriage"></div>
 
-                            <div class="children-row">
-                                <div class="child">
-                                    <div class="card" id="person-2206">
-                                        <div class="card-number">2206</div>
-                                        <div class="photo-frame">
-                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
-                                        </div>
-                                        <div class="info">
-                                            <div class="surname">2 детей</div>
-                                            <div class="name">?</div>
-                                            <div class="patronymic">—</div>
-                                            <div class="dates">—</div>
-                                        </div>
+    <div class="card" id="person-2102">
+                                    <div class="card-number">2102</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинская</div>
+                                        <div class="name">Софья</div>
+                                        <div class="patronymic">Ивановна</div>
+                                        <div class="dates">(1889-1982)</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2107">
-                                <div class="card-number">2107</div>
+<div class="child" style="margin-left: 100px;">
+                            <div class="card" id="person-2101">
+                                <div class="card-number">2101</div>
                                 <div class="photo-frame">
                                     <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
                                 </div>
                                 <div class="info">
-                                    <div class="surname">Саввинская</div>
-                                    <div class="name">Нонна</div>
-                                    <div class="patronymic">Ивановна</div>
-                                    <div class="dates">(1898)</div>
+                                    <div class="surname">Саввинский</div>
+                                    <div class="name">Дмитрий</div>
+                                    <div class="patronymic">Иванович</div>
+                                    <div class="dates">(1891-1936?)</div>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="child spouse-left" style="margin-left: 730px;">
+                            <!-- 2106: муж 21061 слева, кровная карточка справа; дети 21062 и 21063 -->
+                            <div class="couple" id="couple-2106">
+                                <div class="card" id="person-21061">
+                                    <div class="card-number">21061</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Петренко</div>
+                                        <div class="name">Тимофей</div>
+                                        <div class="patronymic">Иванович</div>
+                                        <div class="dates">—</div>
+                                    </div>
+                                </div>
+
+                                <div class="marriage"></div>
+
+    <div class="card" id="person-2106">
+                                    <div class="card-number">2106</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинская</div>
+                                        <div class="name">Наталья</div>
+                                        <div class="patronymic">Ивановна</div>
+                                        <div class="dates">(1893-1976)</div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Ребёнок 2207 у 2107 -->
                             <div class="stem"></div>
 
-                            <div class="children-row">
+                            <div class="children-row" id="children-of-couple-2106">
                                 <div class="child">
-                                    <div class="card" id="person-2207">
-                                        <div class="card-number">2207</div>
+                                    <div class="couple" id="couple-21062">
+                                            <div class="card" id="person-21062">
+                                                <div class="card-number">21062</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Петренко</div>
+                                                    <div class="name">Гурий</div>
+                                                    <div class="patronymic">Тимофеевич</div>
+                                                    <div class="dates">(1930)</div>
+                                                </div>
+                                            </div>
+                                            <div class="marriage"></div>
+                                            <div class="card" id="person-21162">
+                                                <div class="card-number">21162</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Суворова</div>
+                                                    <div class="name">Вера</div>
+                                                    <div class="patronymic">Анатольевна</div>
+                                                    <div class="dates">(1934)</div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    <div class="stem"></div>
+                                    <div class="children-row" id="children-of-couple-21062">
+                                                <div class="child">
+                                            <div class="card" id="person-21262">
+                                                <div class="card-number">21262</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Петренко</div>
+                                                    <div class="name">Галина</div>
+                                                    <div class="patronymic">Гурьевна</div>
+                                                    <div class="dates">(1960)</div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                            <div class="child" style="margin-left: 100px;">
+                                            <div class="couple" id="couple-21362">
+                                                <div class="card" id="person-21362">
+                                                    <div class="card-number">21362</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Петренко</div>
+                                                        <div class="name">Алексей</div>
+                                                        <div class="patronymic">Гурьевич</div>
+                                                        <div class="dates">(1965)</div>
+                                                    </div>
+                                                </div>
+                                                <div class="marriage"></div>
+                                                <div class="card" id="person-21462">
+                                                    <div class="card-number">21462</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Верпинцева</div>
+                                                        <div class="name">Ольга</div>
+                                                        <div class="patronymic">Михайловна</div>
+                                                        <div class="dates">(1970)</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="stem"></div>
+                                            <div class="children-row" id="children-of-couple-21362">
+                                                <div class="child">
+                                                <div class="card" id="person-21562">
+                                                    <div class="card-number">21562</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Петренко</div>
+                                                        <div class="name">Илья</div>
+                                                        <div class="patronymic">Алексеевич</div>
+                                                        <div class="dates">(1989)</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="child" style="margin-left: 100px;">
+                                                    <div class="card" id="person-21662">
+                                                        <div class="card-number">21662</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Петренко</div>
+                                                            <div class="name">Александр</div>
+                                                            <div class="patronymic">Алексеевич</div>
+                                                            <div class="dates">(1994)</div>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="child spouse-left" style="margin-left: 340px;">
+                                    <!-- Тройка 21063: муж 21163 слева, кровная карточка 21063 в центре,
+                                         муж 21263 справа. Веточка (spouse-left) падает в центр средней
+                                         карточки (340px). 21363 — от левого брака (21163-21063); 21563 и 21663 — от правого (21063-21263). -->
+                                    <div class="couple" id="couple-21063">
+                                                    <div class="card" id="person-21163">
+                                                        <div class="card-number">21163</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Полякова</div>
+                                                            <div class="name">Людмила</div>
+                                                            <div class="patronymic">Николаевна</div>
+                                                            <div class="dates">(1941-1985)</div>
+                                                        </div>
+                                                    </div>
+                                        <div class="marriage"></div>
+                                                    <div class="card" id="person-21063">
+                                                        <div class="card-number">21063</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Петренко</div>
+                                                            <div class="name">Валентин</div>
+                                                            <div class="patronymic">Тимофеевич</div>
+                                                            <div class="dates">(1934-1994)</div>
+                                                        </div>
+                                                    </div>
+                                        <div class="marriage"></div>
+                                                    <div class="card" id="person-21263">
+                                                        <div class="card-number">21263</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">—</div>
+                                                            <div class="name">Татьяна</div>
+                                                            <div class="patronymic">—</div>
+                                                            <div class="dates">(1951?)</div>
+                                                        </div>
+                                                    </div>
+                                    </div>
+                                    <div class="stem-dual"></div>
+                                    <div class="children-row" id="children-of-couple-21063">
+                                        <div class="child spouse-left" style="margin-left: 60px;">
+                                            <div class="couple" id="couple-21363">
+                                                        <div class="card" id="person-213632">
+                                                            <div class="card-number">213632</div>
+                                                            <div class="photo-frame">
+                                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                            </div>
+                                                            <div class="info">
+                                                                <div class="surname">Угрюмов</div>
+                                                                <div class="name">Александр</div>
+                                                                <div class="patronymic">—</div>
+                                                                <div class="dates">—</div>
+                                                            </div>
+                                                        </div>
+                                                <div class="marriage"></div>
+                                            <div class="card" id="person-21363">
+                                        <div class="card-number">21363</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">Петренко</div>
+                                            <div class="name">Ирина</div>
+                                            <div class="patronymic">Валентиновна</div>
+                                            <div class="dates">(1959)</div>
+                                        </div>
+                                    </div>
+                                                                                        </div>
+<div class="stem"></div>
+                                            <div class="children-row" id="children-of-couple-21363">
+                                                <div class="child">
+                                                    <div class="card" id="person-21463">
+                                        <div class="card-number">21463</div>
                                         <div class="photo-frame">
                                             <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
                                         </div>
                                         <div class="info">
-                                            <div class="surname">1 ребёнок</div>
-                                            <div class="name">—</div>
-                                            <div class="patronymic">—</div>
+                                            <div class="surname">Угрюмов</div>
+                                            <div class="name">Дмитрий</div>
+                                            <div class="patronymic">Александрович</div>
+                                            <div class="dates">(1984)</div>
+                                        </div>
+                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                                                                <div class="child" style="margin-left: 40px;">
+                                                <div class="card" id="person-21563">
+                                                    <div class="card-number">21563</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Петренко</div>
+                                                        <div class="name">Ольга</div>
+                                                        <div class="patronymic">Валентиновна</div>
+                                                        <div class="dates">(1973)</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="child" style="margin-left: 100px;">
+                                                <div class="card" id="person-21663">
+                                                    <div class="card-number">21663</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Петренко</div>
+                                                        <div class="name">Роман</div>
+                                                        <div class="patronymic">Валентинович</div>
+                                                        <div class="dates">(1976)</div>
+                                                    </div>
+                                                </div>
+                                            <div class="stem"></div>
+                                            <div class="children-row" id="children-of-21663">
+                                                <div class="child">
+                                                        <div class="card" id="person-21763">
+                                                            <div class="card-number">21763</div>
+                                                            <div class="photo-frame">
+                                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                            </div>
+                                                            <div class="info">
+                                                                <div class="surname">Петренко</div>
+                                                                <div class="name">—</div>
+                                                                <div class="patronymic">Романовна</div>
+                                                                <div class="dates">—</div>
+                                                            </div>
+                                                        </div>
+                                                </div>
+                                                <div class="child" style="margin-left: 100px;">
+                                                        <div class="card" id="person-21863">
+                                                            <div class="card-number">21863</div>
+                                                            <div class="photo-frame">
+                                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                            </div>
+                                                            <div class="info">
+                                                                <div class="surname">Петренко</div>
+                                                                <div class="name">—</div>
+                                                                <div class="patronymic">Романович</div>
+                                                                <div class="dates">—</div>
+                                                            </div>
+                                                        </div>
+                                                </div>
+                                                <div class="child" style="margin-left: 100px;">
+                                                        <div class="card" id="person-21963">
+                                                            <div class="card-number">21963</div>
+                                                            <div class="photo-frame">
+                                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                            </div>
+                                                            <div class="info">
+                                                                <div class="surname">Петренко</div>
+                                                                <div class="name">—</div>
+                                                                <div class="patronymic">Романович</div>
+                                                                <div class="dates">—</div>
+                                                            </div>
+                                                        </div>
+                                                </div>
+                                            </div>
+                                            </div>
+</div>
+                                </div>
+                            </div>
+                        </div>
+<div class="child spouse-left" style="margin-left: 340px;">
+                            <!-- Двойной брак 2103: первая жена 21031 слева, вторая 21032 справа.
+                                 Кровная карточка 2103 в центре; веточка (spouse-left) падает в её центр (340px). -->
+                            <div class="couple" id="couple-2103">
+                                    <div class="card" id="person-21031">
+                                        <div class="card-number">21031</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">Мельникова</div>
+                                            <div class="name">Надежда</div>
+                                            <div class="patronymic">Хрисанфовна</div>
                                             <div class="dates">—</div>
+                                        </div>
+                                    </div>
+                                    <div class="marriage"></div>
+                                <div class="card" id="person-2103">
+                                    <div class="card-number">2103</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинский</div>
+                                        <div class="name">Пётр</div>
+                                        <div class="patronymic">Иванович</div>
+                                        <div class="dates">(1895-1968))</div>
+                                    </div>
+                                </div>
+                                    <div class="marriage"></div>
+                                    <div class="card" id="person-21032">
+                                        <div class="card-number">21032</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">Фурманская</div>
+                                            <div class="name">Тамара</div>
+                                            <div class="patronymic">Ивановна</div>
+                                            <div class="dates">(1915-2002)</div>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="child spouse-left" style="margin-left: 180px;">
+                            <!-- Пара 2107: муж 21071 слева, кровная Нонна справа.
+                                 Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                            <div class="couple" id="couple-2107">
+                                <div class="card" id="person-21071">
+                                    <div class="card-number">21071</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Коханов</div>
+                                        <div class="name">Владимир</div>
+                                        <div class="patronymic">—</div>
+                                        <div class="dates">(1897-1981)</div>
+                                    </div>
+                                </div>
+                                <div class="marriage"></div>
+                                <div class="card" id="person-2107">
+                                    <div class="card-number">2107</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинская</div>
+                                        <div class="name">Нонна</div>
+                                        <div class="patronymic">Ивановна</div>
+                                        <div class="dates">(1898-1970)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stem"></div>
+
+                            <!-- Ребёнок 2207 — сын брака 2107 и 21071 -->
+                                                        <!-- 2207 — сын брака 2107 и 21071: пара 2207-22071, их дети 22072 и 22073;
+                                 у 22073 жена 22074, их дети 22075 и 22076 -->
+                            <div class="children-row" id="children-of-couple-2107">
+                                <div class="child">
+                                    <div class="couple" id="couple-2207">
+                                            <div class="card" id="person-2207">
+                                                <div class="card-number">2207</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">Коханов</div>
+                                                    <div class="name">Вячеслав</div>
+                                                    <div class="patronymic">Владимирович</div>
+                                                    <div class="dates">(1928)</div>
+                                                </div>
+                                            </div>
+                                        <div class="marriage"></div>
+                                            <div class="card" id="person-22071">
+                                                <div class="card-number">22071</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">—</div>
+                                                    <div class="name">—</div>
+                                                    <div class="patronymic">—</div>
+                                                    <div class="dates">—</div>
+                                                </div>
+                                            </div>
+                                    </div>
+                            
+                                    <div class="stem"></div>
+                            
+                                    <div class="children-row" id="children-of-couple-2207">
+                                        <div class="child">
+                                                <div class="card" id="person-22072">
+                                                    <div class="card-number">22072</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Коханов—</div>
+                                                        <div class="name">Владимир</div>
+                                                        <div class="patronymic">Вячеславович</div>
+                                                        <div class="dates">(1953)</div>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                        <div class="child" style="margin-left: 100px;">
+                                            <div class="couple" id="couple-22073">
+                                                <div class="card" id="person-22073">
+                                                    <div class="card-number">22073</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Коханов</div>
+                                                        <div class="name">Александр</div>
+                                                        <div class="patronymic">Вячеславович</div>
+                                                        <div class="dates">(1954)</div>
+                                                    </div>
+                                                </div>
+                                                <div class="marriage"></div>
+                                                <div class="card" id="person-22074">
+                                                    <div class="card-number">22074</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">—</div>
+                                                        <div class="name">Ирина</div>
+                                                        <div class="patronymic">—</div>
+                                                        <div class="dates">—</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                            
+                                            <div class="stem"></div>
+                            
+                                            <div class="children-row" id="children-of-couple-22073">
+                                                <div class="child">
+                                                    <div class="card" id="person-22075">
+                                                        <div class="card-number">22075</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Коханов</div>
+                                                            <div class="name">Денис</div>
+                                                            <div class="patronymic">Александрович</div>
+                                                            <div class="dates">—</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="child" style="margin-left: 100px;">
+                                                    <div class="card" id="person-22076">
+                                                        <div class="card-number">22076</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Коханова</div>
+                                                            <div class="name">Валерия</div>
+                                                            <div class="patronymic">Александровна</div>
+                                                            <div class="dates">—</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="child" style="margin-left: 100px;">
-                            <div class="card" id="person-2108">
-                                <div class="card-number">2108</div>
-                                <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
-                                </div>
-                                <div class="info">
-                                    <div class="surname">Саввинская</div>
-                                    <div class="name">Зоя</div>
-                                    <div class="patronymic">Ивановна</div>
-                                    <div class="dates">(1906)</div>
-                                </div>
-                            </div>
-
-                            <!-- Ребёнок 2208 у 2108 -->
-                            <div class="stem"></div>
-
-                            <div class="children-row">
-                                <div class="child">
-                                    <div class="card" id="person-2208">
-                                        <div class="card-number">2208</div>
-                                        <div class="photo-frame">
-                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
-                                        </div>
-                                        <div class="info">
-                                            <div class="surname">2 детей</div>
-                                            <div class="name">?</div>
-                                            <div class="patronymic">—</div>
-                                            <div class="dates">—</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                       <div class="child" style="margin-left: 600px;">
+                        <div class="child" style="margin-left: 860px;">
     <div class="couple" id="couple-2109">
         <div class="card" id="person-2109">
             <div class="card-number">2109</div>
@@ -2517,7 +3191,7 @@ display: block; margin: 10px auto;
             </div>
             <div class="info">
                 <div class="surname">Саввинская</div>
-                <div class="name">Елена</div>
+                <div class="name">Евгения</div>
                 <div class="patronymic">Алексеевна</div>
                 <div class="dates">(1952)</div>
             </div>
@@ -2531,7 +3205,7 @@ display: block; margin: 10px auto;
                 <div class="card" id="person-2240">
                     <div class="card-number">2240</div>
                     <div class="photo-frame">
-                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
                     </div>
                     <div class="info">
                         <div class="surname">—</div>
@@ -2590,18 +3264,330 @@ display: block; margin: 10px auto;
                     </div>
                 </div>
         </div>
+        <div class="child" style="margin-left: 100px;">
+                <div class="card" id="person-22501">
+                    <div class="card-number">22501</div>
+                    <div class="photo-frame">
+                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                    </div>
+                    <div class="info">
+                        <div class="surname">—</div>
+                        <div class="name">—</div>
+                        <div class="patronymic">—</div>
+                        <div class="dates">—</div>
+                    </div>
+                </div>
+        </div>
     </div>
 </div>
 
         </div>
     </div>
+                        <div class="child spouse-left" style="margin-left: 760px;">
+                            <div class="couple" id="couple-2104">
+                                <div class="card" id="person-21040">
+                                    <div class="card-number">21040</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Леонов</div>
+                                        <div class="name">Артемий</div>
+                                        <div class="patronymic">—</div>
+                                        <div class="dates">—</div>
+                                    </div>
+                                </div>
+                                <div class="marriage"></div>
+                                <div class="card" id="person-2104">
+                                    <div class="card-number">2104</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинская</div>
+                                        <div class="name">Руфина</div>
+                                        <div class="patronymic">Ивановна</div>
+                                        <div class="dates">(1900)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stem"></div>
+
+                                                        <div class="children-row" id="children-of-couple-2104">
+                                <div class="child spouse-left">
+                                    <!-- Пара 21041: муж 21042 слева, кровная 21041 справа.
+                                         Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                                    <div class="couple" id="couple-21041">
+                                        <div class="card" id="person-21042">
+                                        <div class="card-number">21042</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">—</div>
+                                            <div class="name">Юрий</div>
+                                            <div class="patronymic">—</div>
+                                            <div class="dates">—</div>
+                                        </div>
+                                    </div>
+                                        <div class="marriage"></div>
+                                        <div class="card" id="person-21041">
+                                        <div class="card-number">21041</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">Леонова</div>
+                                            <div class="name">Елена</div>
+                                            <div class="patronymic">Артемьевна</div>
+                                            <div class="dates">(1936-2002)</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <div class="stem"></div>
+                                    <!-- Ребёнок 21043 — сын брака 21041 и 21042 -->
+                                    <div class="children-row" id="children-of-couple-21041">
+                                        <div class="child">
+                                            <div class="card" id="person-21043">
+                                        <div class="card-number">21043</div>
+                                        <div class="photo-frame">
+                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                        </div>
+                                        <div class="info">
+                                            <div class="surname">—</div>
+                                            <div class="name">Дмитрий</div>
+                                            <div class="patronymic">Юрьевич</div>
+                                            <div class="dates">(?-2001)</div>
+                                        </div>
+                                    </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="child spouse-left" style="margin-left: 400px;">
+                            <!-- Пара 2108: муж 21081 слева, кровная Зоя справа.
+                                 Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                            <div class="couple" id="couple-2108">
+                                <div class="card" id="person-21081">
+                                    <div class="card-number">21081</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Урютин</div>
+                                        <div class="name">Иван</div>
+                                        <div class="patronymic">Григорьевич</div>
+                                        <div class="dates">—</div>
+                                    </div>
+                                </div>
+                                <div class="marriage"></div>
+                                <div class="card" id="person-2108">
+                                    <div class="card-number">2108</div>
+                                    <div class="photo-frame">
+                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                    </div>
+                                    <div class="info">
+                                        <div class="surname">Саввинская</div>
+                                        <div class="name">Зоя</div>
+                                        <div class="patronymic">Ивановна</div>
+                                        <div class="dates">(1906-1975)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stem"></div>
+                            <!-- Дочери 21082 и 21083 брака 2108 и 21081 -->
+                            <div class="children-row" id="children-of-couple-2108">
+                                <div class="child spouse-left">
+                                    <!-- Пара 21082: муж 21084 слева, кровная 21082 справа.
+                                         Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                                    <div class="couple" id="couple-21082">
+                                        <div class="card" id="person-21084">
+                                            <div class="card-number">21084</div>
+                                            <div class="photo-frame">
+                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                            </div>
+                                            <div class="info">
+                                                <div class="surname">Петренко</div>
+                                                <div class="name">Юрий</div>
+                                                <div class="patronymic">Михайлович</div>
+                                                <div class="dates">(1939)</div>
+                                            </div>
+                                        </div>
+                                        <div class="marriage"></div>
+                                        <div class="card" id="person-21082">
+                                            <div class="card-number">21082</div>
+                                            <div class="photo-frame">
+                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                            </div>
+                                            <div class="info">
+                                                <div class="surname">Урютина</div>
+                                                <div class="name">Нонна</div>
+                                                <div class="patronymic">Ивановна</div>
+                                                <div class="dates">(1941)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="stem"></div>
+                                    <!-- Пара 21085: муж 21086 слева, кровная 21085 справа.
+                                         Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                                    <div class="children-row" id="children-of-couple-21082">
+                                        <div class="child spouse-left">
+                                            <div class="couple" id="couple-21085">
+                                                <div class="card" id="person-21086">
+                                                    <div class="card-number">21086</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Сионкин</div>
+                                                        <div class="name">Сергей</div>
+                                                        <div class="patronymic">Александрович</div>
+                                                        <div class="dates">(1962-2006)</div>
+                                                    </div>
+                                                </div>
+                                                <div class="marriage"></div>
+                                                <div class="card" id="person-21085">
+                                                    <div class="card-number">21085</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">Петренко</div>
+                                                        <div class="name">Ирина</div>
+                                                        <div class="patronymic">Юрьевна</div>
+                                                        <div class="dates">(1966)</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="stem"></div>
+                                            <!-- Ребёнок 21087 — сын брака 21085 и 21086 -->
+                                            <div class="children-row" id="children-of-couple-21085">
+                                                <div class="child">
+                                                    <div class="card" id="person-21087">
+                                                        <div class="card-number">21087</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">Петренко</div>
+                                                            <div class="name">Егор</div>
+                                                            <div class="patronymic">Сергеевич</div>
+                                                            <div class="dates">(1994)</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="child spouse-left" style="margin-left: 200px;">
+                                    <!-- Пара 21083: муж 21088 слева, кровная 21083 справа.
+                                         Веточка (spouse-left, 340px) падает в центр кровной карточки. -->
+                                    <div class="couple" id="couple-21083">
+                                            <div class="card" id="person-21088">
+                                                <div class="card-number">21088</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">—</div>
+                                                    <div class="name">Александр</div>
+                                                    <div class="patronymic">—</div>
+                                                    <div class="dates">—</div>
+                                                </div>
+                                            </div>
+                                        <div class="marriage"></div>
+                                        <div class="card" id="person-21083">
+                                            <div class="card-number">21083</div>
+                                            <div class="photo-frame">
+                                                <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                            </div>
+                                            <div class="info">
+                                                <div class="surname">Угрюмова</div>
+                                                <div class="name">Евгения</div>
+                                                <div class="patronymic">Ивановна</div>
+                                                <div class="dates">(1938-1995)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="stem"></div>
+                                    <!-- Дети 21089 и 21189 — сыновья брака 21083 и 21088 -->
+                                    <div class="children-row" id="children-of-couple-21083">
+                                            <div class="child">
+                                            <div class="card" id="person-21089">
+                                                <div class="card-number">21089</div>
+                                                <div class="photo-frame">
+                                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                </div>
+                                                <div class="info">
+                                                    <div class="surname">—</div>
+                                                    <div class="name">Александр</div>
+                                                    <div class="patronymic">Александрович</div>
+                                                    <div class="dates">(1970-2003)</div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        <div class="child" style="margin-left: 100px;">
+                                            <div class="couple" id="couple-21189">
+                                                <div class="card" id="person-21189">
+                                                    <div class="card-number">21189</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/m.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">—</div>
+                                                        <div class="name">Ильмар</div>
+                                                        <div class="patronymic">Александрович</div>
+                                                        <div class="dates">1965</div>
+                                                    </div>
+                                                </div>
+                                                <div class="marriage"></div>
+                                                <div class="card" id="person-21190">
+                                                    <div class="card-number">21190</div>
+                                                    <div class="photo-frame">
+                                                        <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                    </div>
+                                                    <div class="info">
+                                                        <div class="surname">—</div>
+                                                        <div class="name">Алла</div>
+                                                        <div class="patronymic">—</div>
+                                                        <div class="dates">—</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="stem"></div>
+
+                                            <div class="children-row" id="children-of-couple-21189">
+                                                <div class="child">
+                                                    <div class="card" id="person-21191">
+                                                        <div class="card-number">21191</div>
+                                                        <div class="photo-frame">
+                                                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/w.png" alt="Фото">
+                                                        </div>
+                                                        <div class="info">
+                                                            <div class="surname">—</div>
+                                                            <div class="name">Глеб</div>
+                                                            <div class="patronymic">Ильмарович</div>
+                                                            <div class="dates">(1996)</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
         </div>
     </div>
 
 
                     
 
-                <div class="child spouse-left" style="margin-left: 2140px;">
+                <div class="child spouse-left" style="margin-left: 3980px;">
                     <div class="couple" id="couple-2012">
                         <div class="card" id="person-2012">
                             <div class="card-number">2012</div>
@@ -4496,6 +5482,22 @@ display: block; margin: 10px auto;
     window.addEventListener('resize', function () {
         centerRows(); centerRows();
     });
+
+    /* Левый край балки ряда 2000 — над веточкой пары 2010 (кровная карточка
+       справа). Запускается строго после centerRows: пока поля ряда 2010
+       не применены, держатель распахнут и веточка стоит не на месте. */
+    function updateBeam2000() {
+        var row = document.getElementById('children-of-2000');
+        var hold2010 = document.getElementById('couple-2010');
+        if (!row || !hold2010) return;
+        var tx = window.twigXof(hold2010.closest('.child'));
+        if (tx === null) return;
+        var z = window.treeZoom || 1;
+        var left = (tx - row.getBoundingClientRect().left) / z;
+        row.style.setProperty('--beam-left-2000', left.toFixed(1) + 'px');
+    }
+    window.addEventListener('load', updateBeam2000);
+    window.addEventListener('resize', updateBeam2000);
 })();
 </script>
 
@@ -4747,15 +5749,64 @@ if (window.visualViewport) {
 '2101': 'Саввинский Дмитрий Иванович (18 ноября с.с.1891) г.Астрахань \nокончил Астраханское духовное училище по 2-му разряду (в 1906) и Астраханскую духовную семинарию по 2-му разряду (1913) \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvDmIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/041b4e22-f0ea-410c-b805-df7f267e1a2c/106 " title="Запись в метрической книге о рождении "> ',
 '2102': 'Саввинская Софья Ивановна (17 марта с.с 1890)  г.Астрахань\nфилолог \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSofIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/8114eb6c-004c-4941-a696-6bcf23e672af/32 " title="Запись в метрической книге о рождении"> ', 
 '2103': 'Саввинский Пётр Иванович  \n ',
+'21031': 'Имя неизвестно. Первая жена Саввинского Петра Ивановича.\n \n ',
+'21032': 'Имя неизвестно. Вторая жена Саввинского Петра Ивановича.\n \n ',
 '2104': 'Саввинская Руфина Ивановна\n \n ', 
 
 '2105': 'Саввинский Владимир Иванович (21 апреля с.с. 1987 - ) г.Астрахань \nВыпускник Императорского Варшавского университета по отделению естественных наук физико-математического факультета. \nПреподаватель физики и естествознания Мелекесской женской гимназии с 1913 по 1918 гг. \nПосадский голова – председатель Комитета народной власти посада Мелекесса период 12 марта – 10 ноябрь 1917 г. \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvVladIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении"><img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSelBrak.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/5e954638-800a-4277-ba8d-18da6645bff2/170 " title="Запись в метрической книге о браке ">',
 '2305': 'Селезнёва Екатерина Иосифовна (1892 - 1962) г. Мелекесс, Самарская губерния.\nВыпускница Мариинской женской гимназии г. Симбирска. \nКлассная надзирательница женской гимназии, преподаватель французского языка и географии.\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvSelBrak.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/5e954638-800a-4277-ba8d-18da6645bff2/170 " title="Запись в метрической книге о браке "> ', 
 '2205': 'Саввинская Людмила Владимировна (16 сентября 1917 - 23 июля 1918) г. Мелекесс, Самарская губерния. \n \n ', 
-'2405': 'Саввинская Ольга Владимировна (19 апреля 1919 - 2 августа 1994) г. Мелекесс, Самарская губерния.\n \n ', 
+'2405': 'Саввинская Ольга Владимировна (19 апреля 1919 - 2 августа 1994) г. Мелекесс, Самарская губерния.\n \n ', '24051': 'Имя неизвестно. Первый муж Саввинской Ольги Владимировны.\n \n ',
+'24052': 'Имя неизвестно. Второй муж Саввинской Ольги Владимировны.\n \n ',
+'24151': 'Имя неизвестно. Ребёнок Саввинской Ольги Владимировны от первого брака.\n \n ',
+'24152': 'Имя неизвестно. Ребёнок Саввинской Ольги Владимировны от второго брака.\n \n ',
+'24252': 'Имя неизвестно. Ребёнок карточки 24152.\n \n ',
+'21021': 'Имя неизвестно. Муж Саввинской Софьи Ивановны.\n \n ',
+'21061': 'Имя неизвестно. Муж Саввинской Натальи Ивановны.\n \n ',
+'21062': 'Имя неизвестно. Сын Саввинской Натальи Ивановны.\n \n ','21162': 'Имя неизвестно. Жена карточки 21062.\n \n ',
+'21262': 'Имя неизвестно. Ребёнок карточки 21062.\n \n ',
+'21362': 'Имя неизвестно. Сын карточки 21062.\n \n ',
+'21462': 'Имя неизвестно. Жена карточки 21362.\n \n ',
+'21562': 'Имя неизвестно. Ребёнок карточки 21362.\n \n ',
+'21662': 'Имя неизвестно. Ребёнок карточки 21362.\n \n ',
 
+'21063': 'Имя неизвестно. Ребёнок Саввинской Натальи Ивановны.\n \n ',
+'21163': 'Имя неизвестно. Муж карточки 21063.\n \n ',
+'21263': 'Имя неизвестно. Муж карточки 21063.\n \n ',
+'21363': 'Имя неизвестно. Ребёнок карточки 21063.\n \n ',
+'21463': 'Имя неизвестно. Ребёнок карточек 21363 и 213632.\n \n ','21563': 'Имя неизвестно. Ребёнок карточки 21063.\n \n ',
+'21663': 'Имя неизвестно. Ребёнок карточки 21063.\n \n ',
+'213632': 'Имя неизвестно. Муж карточки 21363.\n \n ',
+'21763': 'Имя неизвестно. Ребёнок карточки 21663.\n \n ',
+'21863': 'Имя неизвестно. Ребёнок карточки 21663.\n \n ',
+'21963': 'Имя неизвестно. Ребёнок карточки 21663.\n \n ',
 '2106': 'Саввинская Наталья Ивановна (9 апреля с.с. 1893 - ) г.Астрахань \nфилолог \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNatIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/a163edb5-aedb-4677-b1a7-394a532a80ad/35 " title="Запись в метрической книге о рождении "> ',
 '2107': 'Саввинская Нонна Ивановна (2 августа с.с.1898 - ) г.Астрахань \nкандидат наук \n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvNonnaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/a6a69232-b648-46b3-b4da-a0278aa2d355/9 " title="Запись в метрической книге о рождении "> ',
+'21071': 'Имя неизвестно. Муж карточки 2107',
+'2207': 'Имя неизвестно. Сын карточек 2107 и 21071',
+'22071': 'Имя неизвестно. Жена карточки 2207',
+'22072': 'Имя неизвестно. Ребёнок карточек 2207 и 22071',
+'22073': 'Имя неизвестно. Ребёнок карточек 2207 и 22071',
+'22074': 'Имя неизвестно. Жена карточки 22073',
+'22075': 'Имя неизвестно. Ребёнок карточек 22073 и 22074',
+'22076': 'Имя неизвестно. Ребёнок карточек 22073 и 22074',
+'21040': 'Имя неизвестно. Муж карточки 2104',
+'21041': 'Имя неизвестно. Ребёнок карточек 2104 и 21040',
+'21042': 'Имя неизвестно. Муж карточки 21041',
+'21043': 'Имя неизвестно. Сын карточек 21041 и 21042',
+'21081': 'Имя неизвестно. Муж карточки 2108',
+'21082': 'Имя неизвестно. Дочь карточек 2108 и 21081',
+'21083': 'Имя неизвестно. Дочь карточек 2108 и 21081',
+'21084': 'Имя неизвестно. Муж карточки 21082',
+'21085': 'Имя неизвестно. Дочь карточек 21082 и 21084',
+'21086': 'Имя неизвестно. Муж карточки 21085',
+'21087': 'Имя неизвестно. Сын карточек 21085 и 21086',
+'21088': 'Имя неизвестно. Муж карточки 21083',
+'21089': 'Имя неизвестно. Сын карточек 21083 и 21088',
+'21189': 'Имя неизвестно. Сын карточек 21083 и 21088',
+'21190': 'Имя неизвестно. Жена карточки 21189',
+'21191': 'Имя неизвестно. Ребёнок карточек 21189 и 21190',
+'22501': 'Имя неизвестно. Ребёнок карточек 2150 и 2122',
 '2108': 'Саввинская Зоя Ивановна (10 ноября с.с. 1906 - ) г.Астрахань \nслужащая\n<img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvZoyaIv.png " alt="Фото" data-href="https://yandex.ru/archive/catalog/d2d125f2-c7ea-45a1-8f7c-f9b2b4a71bd8/12 " title="Запись в метрической книге о рождении">',
 '2109': 'Саввинский Алексей Иванович (13 мая с.с.1900 - 1984) г.Астрахань\n Окончил Астраханское духовное училище по 1-му разряду (в 1915), окончил 2-а класса Астраханской духовной семинарии по 1-му разряду (на 1917)\nЛингвист(?) \n <img src=" https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/photos/2100.SaVv/SavvAleksIv.png" alt="Фото" data-href="https://yandex.ru/archive/catalog/9e1ea534-3499-4a5c-9f15-91410bff06ea/18 " title="Запись в метрической книге о рождении "> ',
 '2110': 'Смирнова Мария Александровна (1908 - 1985) \n служащая на почтамте',
