@@ -3711,7 +3711,7 @@ display: block; margin: 10px auto;
                     <div class="card" id="person-1001">
                         <div class="card-number">1001</div>
                         <div class="photo-frame">
-                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/NikEkVl.png" alt="Фото">
+                            <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/NikifEkVlad2.png" alt="Фото">
                         </div>
                         <div class="info">
                             <div class="surname">Никифорова</div>
@@ -4275,7 +4275,7 @@ display: block; margin: 10px auto;
                                 <div class="card" id="person-323">
                                 <div class="card-number">323</div>
                                 <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/KapLubPet.png" alt="Фото">
+                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/KapLubPet2.png" alt="Фото">
                                 </div>
                                 <div class="info">
                                     <div class="surname">Капаева</div>
@@ -4293,7 +4293,7 @@ display: block; margin: 10px auto;
                                     <div class="card" id="person-324">
                                 <div class="card-number">324</div>
                                 <div class="photo-frame">
-                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/VlVeraMih.png" alt="Фото">
+                                    <img src="https://raw.githubusercontent.com/papereyed/gentree/refs/heads/main/Cards/VlVeraMih3.png" alt="Фото">
                                 </div>
                                 <div class="info">
                                     <div class="surname">Владимирова</div>
